@@ -338,6 +338,8 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
 .menu-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0F1F3; font-size: 14.5px; }
 .menu-list li:last-child { border-bottom: 0; }
 .menu-list .mp { font-weight: 800; white-space: nowrap; }
+.menu-list li.is-over { opacity: .38; }
+.menu-list li.is-ok .mp { color: var(--primary); font-weight: 800; }
 .menu-list .cheap { font-size: 10.5px; font-weight: 800; color: var(--primary); background: var(--primary-weak); padding: 2px 5px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; }
 .data-note { margin: 16px 0 0; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
 
@@ -730,6 +732,7 @@ window.BIZGUILD_I18N = {
       "price.all": "전체 가격", "price.5000": "5천 원 이하", "price.10000": "1만 원 이하", "price.15000": "1만 5천 원 이하",
       "list.nearby": "주변 가게", "list.search": "‘{q}’ 검색 결과",
       "empty.title": "조건에 맞는 가게가 없어요", "empty.desc": "검색어나 필터를 바꿔 보세요.", "empty.reset": "필터 초기화",
+      "status.break": "브레이크타임", "card.from": "최저", "detail.break": "브레이크타임 {t}", "detail.inBudget": "예산 안 메뉴 {n}개",
       "card.rep": "대표",
       "status.open": "영업 중", "status.closed": "영업 종료", "status.dayoff": "오늘 휴무", "status.24h": "24시간 영업",
       "fav.add": "즐겨찾기 추가", "fav.remove": "즐겨찾기 해제",
@@ -766,6 +769,7 @@ window.BIZGUILD_I18N = {
       "price.all": "Any price", "price.5000": "Under ₩5,000", "price.10000": "Under ₩10,000", "price.15000": "Under ₩15,000",
       "list.nearby": "Nearby places", "list.search": "Results for ‘{q}’",
       "empty.title": "No places match", "empty.desc": "Try another keyword or filter.", "empty.reset": "Reset filters",
+      "status.break": "Break time", "card.from": "From", "detail.break": "Break {t}", "detail.inBudget": "{n} dishes within budget",
       "card.rep": "Main",
       "status.open": "Open", "status.closed": "Closed", "status.dayoff": "Closed today", "status.24h": "Open 24h",
       "fav.add": "Add to favorites", "fav.remove": "Remove from favorites",
@@ -802,6 +806,7 @@ window.BIZGUILD_I18N = {
       "price.all": "全部价格", "price.5000": "₩5,000 以下", "price.10000": "₩10,000 以下", "price.15000": "₩15,000 以下",
       "list.nearby": "附近店铺", "list.search": "“{q}”的搜索结果",
       "empty.title": "没有符合条件的店铺", "empty.desc": "请尝试其他关键词或筛选条件。", "empty.reset": "重置筛选",
+      "status.break": "休息时间", "card.from": "最低", "detail.break": "休息 {t}", "detail.inBudget": "预算内菜品 {n} 道",
       "card.rep": "代表",
       "status.open": "营业中", "status.closed": "已打烊", "status.dayoff": "今日休息", "status.24h": "24小时营业",
       "fav.add": "加入收藏", "fav.remove": "取消收藏",
@@ -838,6 +843,7 @@ window.BIZGUILD_I18N = {
       "price.all": "すべての価格", "price.5000": "₩5,000以下", "price.10000": "₩10,000以下", "price.15000": "₩15,000以下",
       "list.nearby": "周辺のお店", "list.search": "「{q}」の検索結果",
       "empty.title": "条件に合うお店がありません", "empty.desc": "キーワードやフィルターを変えてみてください。", "empty.reset": "フィルターをリセット",
+      "status.break": "休憩中", "card.from": "最安", "detail.break": "休憩 {t}", "detail.inBudget": "予算内のメニュー {n}件",
       "card.rep": "代表",
       "status.open": "営業中", "status.closed": "営業時間外", "status.dayoff": "本日定休日", "status.24h": "24時間営業",
       "fav.add": "お気に入りに追加", "fav.remove": "お気に入りから削除",
@@ -906,7 +912,7 @@ window.BIZGUILD_I18N = {
   <script>
 /* ===== js/data.js ===== */
 /* =========================================================
- * BIZGUILD MAP — 가게 데이터 (가상 데이터 20개)
+ * BIZGUILD MAP — 가게 데이터 (실험: 실제 가게 1곳)
  * ---------------------------------------------------------
  * 구글 스프레드시트 전환 가이드
  *  - 아래 STORE_ROWS 한 줄 = 시트의 한 행(row)입니다.
@@ -923,33 +929,15 @@ window.BIZGUILD_DATA = {
   STORE_COLUMNS: [
     "id", "name", "category", "area", "address",
     "hours", "closed", "lat", "lng", "price", "menu", "tag",
-    "name_en", "menu_en"
+    "name_en", "menu_en", "break", "note"
   ],
 
   /* 카테고리: 식당 | 카페 | 편의점 | 간식
      area   : 굽은다리역 | 명일역 | 성덕고 앞
      price  : 대표 메뉴 1인 기준 가격(원) — 가격 필터·정렬 기준 */
+  /* 실제 조사 데이터 (2026-12-18, 네이버 플레이스 확인) */
   STORE_ROWS: [
-    ["S01","한끼분식","식당","성덕고 앞","서울 강동구 성덕길 12 (가상)","10:00-21:00","일요일",37.5480,127.1458,3500,"라면:3500;김밥:3000;떡볶이:4000;돈가스:7000","학생 단골","Hankki Bunsik","Ramyeon;Gimbap;Tteokbokki;Pork cutlet"],
-    ["S02","든든국밥 명일점","식당","명일역","서울 강동구 명일로 101 (가상)","07:00-22:00","연중무휴",37.5507,127.1451,9000,"순대국밥:9000;뼈해장국:10000;공기밥:1000","혼밥 가능","Deundeun Gukbap (Myeongil)","Sundae gukbap;Pork bone soup;Extra rice"],
-    ["S03","굽은다리 돈가스","식당","굽은다리역","서울 강동구 구천면로 210 (가상)","11:00-21:30","월요일",37.5460,127.1416,9500,"등심돈가스:9500;치즈돈가스:11000;우동:6500","","Gubeundari Donkatsu","Pork loin cutlet;Cheese cutlet;Udon"],
-    ["S04","마라하우스","식당","굽은다리역","서울 강동구 구천면로 188 (가상)","11:00-22:00","연중무휴",37.5449,127.1434,11000,"마라탕(100g당):2200;마라샹궈:14000;꿔바로우:13000","인기","Mala House","Malatang (per 100g);Mala xiangguo;Sweet & sour pork"],
-    ["S05","엄마손 백반","식당","명일역","서울 강동구 명일로 77 (가상)","08:00-20:00","토·일요일",37.5519,127.1432,8000,"제육백반:8000;김치찌개:8000;된장찌개:7500","","Eommason Home Meals","Spicy pork set;Kimchi stew;Soybean paste stew"],
-    ["S06","버거스테이션","식당","명일역","서울 강동구 고덕로 15 (가상)","10:30-22:00","연중무휴",37.5499,127.1462,6500,"클래식버거:6500;치즈버거:7500;감자튀김:3000;세트업:3500","","Burger Station","Classic burger;Cheeseburger;Fries;Make it a set"],
-    ["S07","컵밥공장","식당","성덕고 앞","서울 강동구 성덕길 30 (가상)","10:00-20:00","일요일",37.5470,127.1478,5000,"스팸컵밥:4500;치킨마요:5000;불고기컵밥:5500","가성비","Cupbap Factory","Spam rice bowl;Chicken mayo bowl;Bulgogi rice bowl"],
-    ["S08","온기 칼국수","식당","굽은다리역","서울 강동구 양재대로 1520 (가상)","10:30-21:00","화요일",37.5441,127.1420,9000,"바지락칼국수:9000;만두:6000;비빔국수:8500","","Ongi Kalguksu","Clam noodle soup;Dumplings;Spicy mixed noodles"],
-    ["S09","카페 쉼표","카페","성덕고 앞","서울 강동구 성덕길 5 (가상)","08:00-22:00","연중무휴",37.5486,127.1470,2000,"아메리카노:2000;아이스티:2500;카페라떼:3000;크로플:3500","공부하기 좋음","Cafe Swimpyo","Americano;Iced tea;Café latte;Croffle"],
-    ["S10","빈스앤북","카페","명일역","서울 강동구 명일로 120 (가상)","09:00-23:00","연중무휴",37.5515,127.1449,3500,"아메리카노:3500;바닐라라떼:4800;조각케이크:6000","콘센트 많음","Beans & Book","Americano;Vanilla latte;Slice of cake"],
-    ["S11","메가스윗","카페","굽은다리역","서울 강동구 구천면로 200 (가상)","07:30-22:30","연중무휴",37.5455,127.1440,1700,"아메리카노:1700;딸기스무디:3900;초코프라페:4400","","Mega Sweet","Americano;Strawberry smoothie;Choco frappé"],
-    ["S12","오후의 정원","카페","명일역","서울 강동구 고덕로 40 (가상)","11:00-21:00","월요일",37.5494,127.1478,5500,"핸드드립:5500;밀크티:5500;스콘:3800","","Afternoon Garden","Hand-drip coffee;Milk tea;Scone"],
-    ["S13","GS25 성덕고점","편의점","성덕고 앞","서울 강동구 성덕길 20 (가상)","24시간","연중무휴",37.5476,127.1466,4900,"삼각김밥:1300;컵라면:1500;도시락:4900;우유:1600","24시","GS25 Seongdeok HS","Triangle gimbap;Cup noodles;Lunch box;Milk"],
-    ["S14","CU 굽은다리역점","편의점","굽은다리역","서울 강동구 구천면로 195 (가상)","24시간","연중무휴",37.5452,127.1427,3200,"삼각김밥:1300;샌드위치:3200;음료:1800","24시","CU Gubeundari Stn.","Triangle gimbap;Sandwich;Drinks"],
-    ["S15","세븐일레븐 명일역점","편의점","명일역","서울 강동구 명일로 95 (가상)","24시간","연중무휴",37.5510,127.1440,5300,"도시락:5300;핫바:2500;컵라면:1500","24시","7-Eleven Myeongil Stn.","Lunch box;Fish cake bar;Cup noodles"],
-    ["S16","이마트24 명일로점","편의점","명일역","서울 강동구 명일로 60 (가상)","06:00-24:00","연중무휴",37.5524,127.1425,2800,"김밥:2800;샐러드:4500;음료:1900","","emart24 Myeongil-ro","Gimbap;Salad;Drinks"],
-    ["S17","붕어빵 아저씨","간식","성덕고 앞","서울 강동구 성덕길 25 (가상)","14:00-20:00","일요일",37.5472,127.1460,2000,"팥붕어빵(3개):2000;슈크림붕어빵(3개):2000","겨울 한정","Fish Bread Stand","Red bean fish bread (3);Custard fish bread (3)"],
-    ["S18","달콤 탕후루","간식","굽은다리역","서울 강동구 구천면로 178 (가상)","12:00-22:00","연중무휴",37.5446,127.1445,4000,"딸기탕후루:4000;샤인머스캣:5000;귤탕후루:3000","","Dalkom Tanghulu","Strawberry tanghulu;Shine Muscat tanghulu;Tangerine tanghulu"],
-    ["S19","왕꽈배기","간식","명일역","서울 강동구 명일로 88 (가상)","10:00-20:00","월요일",37.5503,127.1438,1500,"꽈배기:1500;찹쌀도너츠:1500;핫도그:2500","가성비","Wang Kkwabaegi","Twisted doughnut;Rice doughnut;Corn dog"],
-    ["S20","젤라또 랩","간식","명일역","서울 강동구 고덕로 28 (가상)","12:00-22:00","연중무휴",37.5490,127.1468,5000,"싱글컵:5000;더블컵:7500;아포가토:6500","","Gelato Lab","Single cup;Double cup;Affogato"]
+    ["R001","국밥 참 맛있는 집 강동명일점","식당","명일역","서울 강동구 구천면로 438 1층","11:00-20:30","월요일",37.5502,127.1452,10000,"순대국밥:10000;돼지국밥:10000;내장국밥:10000;모듬국밥:10000;얼큰국밥:10500;순살국밥:11000;마늘국밥:11000;삼겹수육국밥:11000;뼈해장국:11000;얼큰육개장:11000;매운 땡초국밥:11500;얼큰육개장칼국수:12000;1인 순대 한상:13500;1인 수육 한상:13500;특갈비탕:15000;모둠수육:25000;삼겹수육:25000;순대내장전골:27000;볶음순대:29000;매콤찜갈비:39000","","Gukbap Cham Masinneun Jip (Myeongil)","Sundae gukbap;Pork gukbap;Offal gukbap;Mixed gukbap;Spicy gukbap;Lean pork gukbap;Garlic gukbap;Pork belly gukbap;Pork bone soup;Spicy beef soup;Spicy chili gukbap;Spicy beef soup with noodles;Sundae set for one;Boiled pork set for one;Premium galbitang;Boiled pork & sundae platter;Boiled pork belly;Sundae & offal hot pot;Stir-fried sundae;Spicy braised short ribs","15:00-17:30","마지막 주문 14:10 / 20:00 · 재료 소진 시 조기 종료"]
   ],
 
   /* 지도 기준점 — 카카오맵에서는 address/keyword 로 실제 좌표를 찾아 덮어씀 */
@@ -1013,6 +1001,8 @@ window.BizguildSource = (function () {
       lat: Number(r.lat),
       lng: Number(r.lng),
       tag: String(r.tag || ""),
+      brk: String(r.break || ""),
+      note: String(r.note || ""),
       menu,
       /* 대표가격: 시트의 price 칸, 비어 있으면 가장 싼 메뉴 가격 */
       price: Number(String(r.price || "").replace(/[^0-9]/g, "")) ||
@@ -1530,6 +1520,12 @@ window.BizguildMaps.kakao = {
     let cur = now.getHours() * 60 + now.getMinutes();
     if (end <= start) { end += 1440; if (cur < start) cur += 1440; }
     const open = cur >= start && cur < end;
+    const b = s.brk && s.brk.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+    if (open && b) {
+      const bs = +b[1] * 60 + +b[2], be = +b[3] * 60 + +b[4];
+      const c = now.getHours() * 60 + now.getMinutes();
+      if (c >= bs && c < be) return { text: t("status.break"), open: false };
+    }
     return { text: open ? t("status.open") : t("status.closed"), open };
   }
 
@@ -1540,9 +1536,14 @@ window.BizguildMaps.kakao = {
     if (state.lang !== "ko") parts.push(term(s.category), term(s.area), s.tag ? term(s.tag) : "");
     return norm(parts.join(" "));
   }
+  /* 예산 안에 드는 메뉴 번호들 (가격 필터가 없으면 전체) */
+  function inBudget(s) {
+    return s.menu.map((m, i) => i).filter(i => !state.maxPrice || (s.menu[i].price > 0 && s.menu[i].price <= state.maxPrice));
+  }
+  const cheapest = s => { const ps = inBudget(s).map(i => s.menu[i].price); return ps.length ? Math.min(...ps) : s.price; };
   function matches(s) {
     if (state.category !== "전체" && s.category !== state.category) return false;
-    if (state.maxPrice && s.price > state.maxPrice) return false;
+    if (state.maxPrice && !inBudget(s).length) return false;
     const q = norm(state.query);
     if (q && !haystack(s).includes(q)) return false;
     return true;
@@ -1550,8 +1551,9 @@ window.BizguildMaps.kakao = {
   function sortList(list) {
     const arr = list.slice();
     const byName = (a, b) => storeName(a).localeCompare(storeName(b), state.lang);
-    if (state.sort === "priceAsc") arr.sort((a, b) => a.price - b.price || byName(a, b));
-    if (state.sort === "priceDesc") arr.sort((a, b) => b.price - a.price || byName(a, b));
+    const pr = x => state.maxPrice ? cheapest(x) : x.price;
+    if (state.sort === "priceAsc") arr.sort((a, b) => pr(a) - pr(b) || byName(a, b));
+    if (state.sort === "priceDesc") arr.sort((a, b) => pr(b) - pr(a) || byName(a, b));
     return arr;
   }
   const visibleStores = () => sortList(state.stores.filter(matches));
@@ -1561,6 +1563,10 @@ window.BizguildMaps.kakao = {
     const st = openStatus(s);
     const q = state.query.trim();
     let order = s.menu.map((_, i) => i);
+    if (state.maxPrice) {
+      const ok = inBudget(s).sort((a, b) => s.menu[a].price - s.menu[b].price);
+      order = ok.concat(order.filter(i => !ok.includes(i)));
+    }
     if (q) {
       const hit = order.filter(i => norm(menuName(s, i)).includes(norm(q)) || norm(s.menu[i].name).includes(norm(q)));
       if (hit.length) order = hit.concat(order.filter(i => !hit.includes(i)));
@@ -1580,7 +1586,7 @@ window.BizguildMaps.kakao = {
         </div>
         <div class="store-side">
           <button class="fav-btn ${fav ? "is-on" : ""}" data-fav="${s.id}" aria-label="${fav ? t("fav.remove") : t("fav.add")}" aria-pressed="${fav}">${I.star}</button>
-          <div class="price-tag"><small>${t("card.rep")}</small>${won(s.price)}</div>
+          <div class="price-tag">${state.maxPrice ? `<small>${t("card.from")}</small>${won(cheapest(s))}` : `<small>${t("card.rep")}</small>${won(s.price)}`}</div>
         </div>
       </li>`;
   }
@@ -1703,7 +1709,7 @@ window.BizguildMaps.kakao = {
       }
     }
     if (!map) map = await BizguildMaps.schematic.create(root, opts);
-    if (map.resolve) await map.resolve(BizguildSource.landmarks);
+    if (map.resolve) await map.resolve(BizguildSource.landmarks.concat(state.stores.filter(x => x.address && !/가상/.test(x.address))));
     map.setLanguage(term);
     renderLandmarks();
     $("#zoomIn").addEventListener("click", () => map.zoomIn());
@@ -1775,6 +1781,7 @@ window.BizguildMaps.kakao = {
     const fav = state.favs.has(s.id);
     const prices = s.menu.map(m => m.price);
     const repIdx = s.menu.findIndex(m => m.price === s.price);
+    const okSet = new Set(inBudget(s));
     box.style.setProperty("--mc", catColor(s.category));
     box.innerHTML = `
       <div class="detail-top">
@@ -1803,12 +1810,12 @@ window.BizguildMaps.kakao = {
         <ul class="info">
           <li><span class="k">${I.won}</span><span class="v"><b>${t("detail.repMenu", { p: won(s.price) })}</b><small>${t("detail.menuCount", { n: s.menu.length })} · ${won(Math.min(...prices))} ~ ${won(Math.max(...prices))}</small></span></li>
           <li><span class="k">${I.pin}</span><span class="v">${esc(s.address)}</span></li>
-          <li><span class="k">${I.clock}</span><span class="v">${esc(hoursText(s))}<small>${t("detail.closed", { d: esc(term(s.closed)) })}</small></span></li>
+          <li><span class="k">${I.clock}</span><span class="v">${esc(hoursText(s))}<small>${s.brk ? t("detail.break", { t: esc(s.brk) }) + " · " : ""}${t("detail.closed", { d: esc(term(s.closed)) })}${s.note ? " · " + esc(s.note) : ""}</small></span></li>
         </ul>
         <section class="menu-sec">
-          <h3>${t("detail.menu")} <small>${t("detail.priceNote")}</small></h3>
+          <h3>${t("detail.menu")} <small>${state.maxPrice ? t("detail.inBudget", { n: okSet.size }) : t("detail.priceNote")}</small></h3>
           <ul class="menu-list">
-            ${s.menu.map((m, i) => `<li><span>${esc(menuName(s, i))}${i === repIdx ? `<i class="cheap">${t("detail.repBadge")}</i>` : ""}</span><span class="mp">${won(m.price)}</span></li>`).join("")}
+            ${s.menu.map((m, i) => `<li class="${state.maxPrice ? (okSet.has(i) ? "is-ok" : "is-over") : ""}"><span>${esc(menuName(s, i))}${i === repIdx ? `<i class="cheap">${t("detail.repBadge")}</i>` : ""}</span><span class="mp">${won(m.price)}</span></li>`).join("")}
           </ul>
         </section>
         <p class="data-note">${t("detail.dataNote")}</p>
