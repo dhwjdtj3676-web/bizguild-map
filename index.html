@@ -310,6 +310,7 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
 .detail-bar .icon-btn { color: var(--ink-2); width: 40px; height: 40px; }
 .detail-bar .icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .detail-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 24px; }
+.detail-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin: 4px 0 14px; background: var(--line); }
 .detail-head { padding: 0 0 16px; border-bottom: 1px solid var(--line); }
 .detail-cat { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
 .detail-name { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
@@ -929,7 +930,7 @@ window.BIZGUILD_DATA = {
   STORE_COLUMNS: [
     "id", "name", "category", "area", "address",
     "hours", "closed", "lat", "lng", "price", "menu", "tag",
-    "name_en", "menu_en", "break", "note"
+    "name_en", "menu_en", "break", "note", "image"
   ],
 
   /* 카테고리: 식당 | 카페 | 편의점 | 간식
@@ -937,7 +938,7 @@ window.BIZGUILD_DATA = {
      price  : 대표 메뉴 1인 기준 가격(원) — 가격 필터·정렬 기준 */
   /* 실제 조사 데이터 (2026-12-18, 네이버 플레이스 확인) */
   STORE_ROWS: [
-    ["R001","국밥 참 맛있는 집 강동명일점","식당","명일역","서울 강동구 구천면로 438 1층","11:00-20:30","월요일",37.5502,127.1452,10000,"순대국밥:10000;돼지국밥:10000;내장국밥:10000;모듬국밥:10000;얼큰국밥:10500;순살국밥:11000;마늘국밥:11000;삼겹수육국밥:11000;뼈해장국:11000;얼큰육개장:11000;매운 땡초국밥:11500;얼큰육개장칼국수:12000;1인 순대 한상:13500;1인 수육 한상:13500;특갈비탕:15000;모둠수육:25000;삼겹수육:25000;순대내장전골:27000;볶음순대:29000;매콤찜갈비:39000","","Gukbap Cham Masinneun Jip (Myeongil)","Sundae gukbap;Pork gukbap;Offal gukbap;Mixed gukbap;Spicy gukbap;Lean pork gukbap;Garlic gukbap;Pork belly gukbap;Pork bone soup;Spicy beef soup;Spicy chili gukbap;Spicy beef soup with noodles;Sundae set for one;Boiled pork set for one;Premium galbitang;Boiled pork & sundae platter;Boiled pork belly;Sundae & offal hot pot;Stir-fried sundae;Spicy braised short ribs","15:00-17:30","마지막 주문 14:10 / 20:00 · 재료 소진 시 조기 종료"]
+    ["R001","국밥 참 맛있는 집 강동명일점","식당","명일역","서울 강동구 구천면로 438 1층","11:00-20:30","월요일",37.5502,127.1452,10000,"순대국밥:10000;돼지국밥:10000;내장국밥:10000;모듬국밥:10000;얼큰국밥:10500;순살국밥:11000;마늘국밥:11000;삼겹수육국밥:11000;뼈해장국:11000;얼큰육개장:11000;매운 땡초국밥:11500;얼큰육개장칼국수:12000;1인 순대 한상:13500;1인 수육 한상:13500;특갈비탕:15000;모둠수육:25000;삼겹수육:25000;순대내장전골:27000;볶음순대:29000;매콤찜갈비:39000","","Gukbap Cham Masinneun Jip (Myeongil)","Sundae gukbap;Pork gukbap;Offal gukbap;Mixed gukbap;Spicy gukbap;Lean pork gukbap;Garlic gukbap;Pork belly gukbap;Pork bone soup;Spicy beef soup;Spicy chili gukbap;Spicy beef soup with noodles;Sundae set for one;Boiled pork set for one;Premium galbitang;Boiled pork & sundae platter;Boiled pork belly;Sundae & offal hot pot;Stir-fried sundae;Spicy braised short ribs","15:00-17:30","마지막 주문 14:10 / 20:00 · 재료 소진 시 조기 종료","images/R001.jpg"]
   ],
 
   /* 지도 기준점 — 카카오맵에서는 address/keyword 로 실제 좌표를 찾아 덮어씀 */
@@ -1003,6 +1004,7 @@ window.BizguildSource = (function () {
       tag: String(r.tag || ""),
       brk: String(r.break || ""),
       note: String(r.note || ""),
+      image: String(r.image || ""),
       menu,
       /* 대표가격: 시트의 price 칸, 비어 있으면 가장 싼 메뉴 가격 */
       price: Number(String(r.price || "").replace(/[^0-9]/g, "")) ||
@@ -1791,6 +1793,7 @@ window.BizguildMaps.kakao = {
         </div>
       </div>
       <div class="detail-scroll">
+        ${s.image ? `<img class="detail-photo" src="${esc(s.image)}" alt="${esc(storeName(s))}" loading="lazy" onerror="this.remove()">` : ""}
         <div class="detail-head">
           <div class="detail-cat">
             <span class="badge badge--cat">${esc(term(s.category))}</span>
