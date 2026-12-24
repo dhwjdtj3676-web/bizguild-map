@@ -751,7 +751,7 @@ window.BIZGUILD_I18N = {
       "toast.copied": "주소를 복사했어요", "toast.reported": "제보가 접수됐어요. 고마워요!",
       "detail.back": "목록으로", "detail.saved": "저장됨", "detail.fav": "즐겨찾기", "detail.copy": "주소 복사",
       "detail.repMenu": "대표 메뉴 {p}", "detail.menuCount": "메뉴 {n}개", "detail.closed": "휴무: {d}",
-      "detail.menu": "메뉴", "detail.priceNote": "가격은 변동될 수 있어요", "detail.repBadge": "대표", "detail.side": "추가",
+      "detail.menu": "메뉴", "detail.priceNote": "가격은 변동될 수 있어요", "detail.repBadge": "대표", "detail.side": "추가", "detail.noMenu": "편의점은 상품·가격이 매장마다 달라요",
       "detail.dataNote": "시범 버전의 가상 데이터입니다. 정보가 다르면 ‘제보’ 탭으로 알려주세요.",
       "fav.title": "즐겨찾기", "fav.sub": "저장한 가게 {n}곳",
       "fav.emptyTitle": "아직 즐겨찾기한 가게가 없어요", "fav.emptyDesc": "가게 정보에서 ☆를 눌러 저장하세요.", "fav.find": "지도에서 찾기",
@@ -788,7 +788,7 @@ window.BIZGUILD_I18N = {
       "toast.copied": "Address copied", "toast.reported": "Thanks! Your tip was submitted.",
       "detail.back": "Back to list", "detail.saved": "Saved", "detail.fav": "Favorite", "detail.copy": "Copy address",
       "detail.repMenu": "Main dish {p}", "detail.menuCount": "{n} items", "detail.closed": "Closed: {d}",
-      "detail.menu": "Menu", "detail.priceNote": "Prices may change", "detail.repBadge": "Main", "detail.side": "Add-on",
+      "detail.menu": "Menu", "detail.priceNote": "Prices may change", "detail.repBadge": "Main", "detail.side": "Add-on", "detail.noMenu": "Items and prices vary by store",
       "detail.dataNote": "Sample data for the pilot version. If anything is wrong, let us know in the Report tab.",
       "fav.title": "Favorites", "fav.sub": "{n} saved",
       "fav.emptyTitle": "No favorites yet", "fav.emptyDesc": "Tap ☆ on a place to save it.", "fav.find": "Find on map",
@@ -825,7 +825,7 @@ window.BIZGUILD_I18N = {
       "toast.copied": "已复制地址", "toast.reported": "提交成功，谢谢！",
       "detail.back": "返回列表", "detail.saved": "已收藏", "detail.fav": "收藏", "detail.copy": "复制地址",
       "detail.repMenu": "代表菜品 {p}", "detail.menuCount": "共 {n} 项", "detail.closed": "休息日：{d}",
-      "detail.menu": "菜单", "detail.priceNote": "价格可能变动", "detail.repBadge": "代表", "detail.side": "加点",
+      "detail.menu": "菜单", "detail.priceNote": "价格可能变动", "detail.repBadge": "代表", "detail.side": "加点", "detail.noMenu": "商品和价格因门店而异",
       "detail.dataNote": "试用版示例数据。如信息有误，请通过“报告”页告诉我们。",
       "fav.title": "收藏", "fav.sub": "已收藏 {n} 家",
       "fav.emptyTitle": "还没有收藏的店铺", "fav.emptyDesc": "在店铺详情中点击 ☆ 即可收藏。", "fav.find": "在地图上查找",
@@ -862,7 +862,7 @@ window.BIZGUILD_I18N = {
       "toast.copied": "住所をコピーしました", "toast.reported": "投稿しました。ありがとうございます！",
       "detail.back": "一覧に戻る", "detail.saved": "保存済み", "detail.fav": "お気に入り", "detail.copy": "住所をコピー",
       "detail.repMenu": "代表メニュー {p}", "detail.menuCount": "メニュー {n}件", "detail.closed": "定休日：{d}",
-      "detail.menu": "メニュー", "detail.priceNote": "価格は変わる場合があります", "detail.repBadge": "代表", "detail.side": "追加",
+      "detail.menu": "メニュー", "detail.priceNote": "価格は変わる場合があります", "detail.repBadge": "代表", "detail.side": "追加", "detail.noMenu": "商品と価格は店舗により異なります",
       "detail.dataNote": "試作版のサンプルデータです。内容が違う場合は「投稿」タブからお知らせください。",
       "fav.title": "お気に入り", "fav.sub": "保存したお店 {n}件",
       "fav.emptyTitle": "お気に入りはまだありません", "fav.emptyDesc": "お店の詳細で ☆ をタップして保存できます。", "fav.find": "地図で探す",
@@ -925,7 +925,7 @@ window.BIZGUILD_I18N = {
   <script>
 /* ===== js/data.js ===== */
 /* =========================================================
- * BIZGUILD MAP — 가게 데이터 (실제 가게 8곳)
+ * BIZGUILD MAP — 가게 데이터 (실제 가게 14곳)
  * ---------------------------------------------------------
  * 구글 스프레드시트 전환 가이드
  *  - 아래 STORE_ROWS 한 줄 = 시트의 한 행(row)입니다.
@@ -957,7 +957,13 @@ window.BIZGUILD_DATA = {
     ["R005", "부산아지매국밥 명일역점", "식당", "", "서울 강동구 양재대로143길 6 1층", "10:00-22:00", "정보 없음", 37.5516, 127.14363, 9000, "아지매국밥:9000;아지매국밥(특):10000;순대국밥:9000;순대국밥(특):10000;전통순대국밥:9000;전통순대국밥(특):10000;얼큰이국밥:9000;얼큰이국밥(특):10000;얼큰 김치순대국밥:9000;얼큰 김치순대국밥(특):10000;얼큰 순두부국밥:9000;물밀면:9000;비빔밀면:9000;밀면(특):10000;사골떡만두국:9000;고기국수(겨울):9000;쭈꾸미비빔밥:10000;제육비빔밥:10000;쭈삼비빔밥:11000;밀면+만두세트:11000;밀면+만두세트(특):12000;고기만두:5000;순대 한접시:10000;+국밥정식 머릿고기 추가:5000", "", "Busan Ajimae Gukbap (Myeongil)", "", "15:00-16:00", "라스트오더 21:30 · 일요일 21:00까지 · 토요일 영업 정보 없음 · 특 = 곱빼기", "images/R005.jpg"],
     ["R006", "틈새라면 명일점", "식당", "", "서울 강동구 구천면로 403 1층 103호", "10:30-20:00", "일요일", 37.5506, 127.1437, 6500, "꼬마김밥:2000;못난이주먹밥:4000;틈새김밥(기본):4500;참치주먹볼:4500;치즈김밥:5000;참치마요김밥:5000;스팸주먹밥:5000;갈비만두:5000;소세지김밥:5500;빨계떡:6500;계떡:6500;치즈빨계떡:7000;치즈계떡:7000;빨부대(계란X):7500;부대계떡(계란X):7500;빨해떡(계란X):8000;냉라면(여름 한정):8000;+찬밥:1000;+햄 토핑:1000;+만두 토핑:1000;+계란 토핑:1000;+치즈 토핑:500;+떡 토핑:500", "", "Teumsae Ramyeon (Myeongil)", "", "16:00-17:00", "라스트오더 19:30", "images/R006.jpg"],
     ["R007", "한성관", "식당", "", "서울 강동구 양재대로141길 20 1층", "10:00-21:00", "정보 없음", 37.55126, 127.14282, 7500, "짜장면:7500;짬뽕:9000;볶음밥:9000;해물잡채밥:11000;고추짬뽕:13000;탕수육(소):18000;마파두부(중):19000;탕수육(중):25000;깐풍기(중):30000;양장피(중):32000;유린기(중):35000;고추잡채(대):35000", "", "Hanseonggwan (Chinese)", "", "", "중식당", "images/R007.jpg"],
-    ["R008", "황실짜장", "식당", "", "서울 강동구 상암로 183 1층", "24시간", "연중무휴", 37.54642, 127.14272, 3900, "짜장면:3900;간짜장:6000;짜장밥:6000;쟁반짜장:6500;홍합짬뽕:6500;볶음짬뽕:6500;우동:6500;울면:6500;볶음밥:6500;삼선간짜장:7000;쟁반짜장밥:7000;오징어덮밥:7000;잡채밥:7000;새우볶음밥:7000;삼선짬뽕:7500;삼선우동:7500;삼선울면:7500;사천탕면:7500;짬뽕밥:7500;삼선볶음밥:7500;제육덮밥:7500;송이덮밥:7500;고추덮밥:7500;삼선짬뽕밥:8500;잡탕밥:9000;군만두:5500;물만두:5500;탕수육(소):15000;양념탕수육(소):18000;삼선술국:18000;탕수육(대):24000;양념탕수육(대):26000;깐풍육:28000;라조육:28000;양장피:28000;고추잡채:28000;팔보채:30000;깐쇼새우:30000", "24시", "Hwangsil Jjajang", "", "", "24시간 영업", "images/R008.jpg"]
+    ["R008", "황실짜장", "식당", "", "서울 강동구 상암로 183 1층", "24시간", "연중무휴", 37.54642, 127.14272, 3900, "짜장면:3900;간짜장:6000;짜장밥:6000;쟁반짜장:6500;홍합짬뽕:6500;볶음짬뽕:6500;우동:6500;울면:6500;볶음밥:6500;삼선간짜장:7000;쟁반짜장밥:7000;오징어덮밥:7000;잡채밥:7000;새우볶음밥:7000;삼선짬뽕:7500;삼선우동:7500;삼선울면:7500;사천탕면:7500;짬뽕밥:7500;삼선볶음밥:7500;제육덮밥:7500;송이덮밥:7500;고추덮밥:7500;삼선짬뽕밥:8500;잡탕밥:9000;군만두:5500;물만두:5500;탕수육(소):15000;양념탕수육(소):18000;삼선술국:18000;탕수육(대):24000;양념탕수육(대):26000;깐풍육:28000;라조육:28000;양장피:28000;고추잡채:28000;팔보채:30000;깐쇼새우:30000", "24시", "Hwangsil Jjajang", "", "", "24시간 영업", "images/R008.jpg"],
+    ["R009", "빽다방 명일역점", "카페", "", "서울 강동구 구천면로 418", "07:30-23:00", "연중무휴", 37.5505, 127.1452, 1700, "아메리카노(HOT):1700;아이스 아메리카노:2000;카페라떼:3200;빽사이즈 아이스 아메리카노:3300;식혜:2700;크리미단팥빵:2300;크리미슈:2300;쫀득 감자빵:3000;고구마빵:3000;+샷 추가:600", "가성비", "Paik's Coffee (Myeongil Stn.)", "", "", "주말 08:00-22:00 · 본사 공지 가격 기준, 매장마다 다를 수 있음", ""],
+    ["R010", "컴포즈커피 명일역점", "카페", "", "서울 강동구 양재대로 1641 1층", "07:30-22:30", "연중무휴", 37.55218, 127.14388, 1500, "아메리카노(HOT):1500;아이스 아메리카노:1800;슈클라우드라떼:2900;커피클라우드라떼:2900;아샷추:3500;돌체라떼:3800", "가성비", "Compose Coffee (Myeongil Stn.)", "", "", "주말 09:00 오픈 · 포장 가격 기준, 매장 이용 시 다를 수 있음", ""],
+    ["R011", "메가커피 굽은다리역점", "카페", "", "서울 강동구 양재대로 1566", "", "정보 없음", 37.54518, 127.14318, 1700, "아메리카노(HOT):1700;아이스 아메리카노:2000;할메가커피:2300;메가리카노:3300;딸기라떼:3700;플레인 퐁크러쉬:3900;메가에이드:3900;큐브라떼:4200;+샷 추가:600", "가성비", "Mega Coffee (Gubeundari Stn.)", "", "", "본사 공지 가격 기준, 매장마다 다를 수 있음", ""],
+    ["R012", "CU 명일명성점", "편의점", "", "서울 강동구 명일동 (성덕고 옆)", "24시간", "연중무휴", 37.54793, 127.14795, "", "", "24시", "CU (Myeongil Myeongseong)", "", "", "", ""],
+    ["R013", "세븐일레븐 명일2호점", "편의점", "", "서울 강동구 명일동 338-18", "", "정보 없음", 37.54779, 127.1459, "", "", "", "7-Eleven (Myeongil No.2)", "", "", "", ""],
+    ["R014", "GS25 명일점", "편의점", "", "서울 강동구 구천면로 427", "", "정보 없음", 37.55044, 127.14618, "", "", "", "GS25 (Myeongil)", "", "", "", ""]
   ],
 
   /* 지도 기준점 — 카카오맵에서는 address/keyword 로 실제 좌표를 찾아 덮어씀 */
@@ -1431,8 +1437,7 @@ window.BizguildMaps.kakao = {
   const CATEGORIES = [
     { key: "식당",   color: "var(--c-food)" },
     { key: "카페",   color: "var(--c-cafe)" },
-    { key: "편의점", color: "var(--c-conv)" },
-    { key: "간식",   color: "var(--c-snack)" }
+    { key: "편의점", color: "var(--c-conv)" }
   ];
   const PRICE_FILTERS = [0, 5000, 10000, 15000];
   const AREAS = ["굽은다리역", "명일역", "성덕고 앞"];
@@ -1511,7 +1516,7 @@ window.BizguildMaps.kakao = {
     for (const l of dataLangs()) if (s.i18n[l] && s.i18n[l].menu && s.i18n[l].menu[i]) return s.i18n[l].menu[i];
     return s.menu[i].name;
   }
-  const hoursText = s => term(s.hours);
+  const hoursText = s => term(s.hours || "정보 없음");
   const won = n => state.lang === "ko" ? n.toLocaleString("ko-KR") + "원" : "₩" + n.toLocaleString("en-US");
 
   /* ---------------- 유틸 ---------------- */
@@ -1617,11 +1622,11 @@ window.BizguildMaps.kakao = {
             <span>${esc(term(s.category))}</span><i class="sep"></i><span>${esc(term(s.area))}</span>
             ${st.text ? `<i class="sep"></i><span class="status ${st.open ? "status--open" : "status--closed"}">${st.text}</span>` : ""}
           </div>
-          <div class="store-menu">${menuText}</div>
+          <div class="store-menu">${s.menu.length ? menuText : t("detail.noMenu")}</div>
         </div>
         <div class="store-side">
           <button class="fav-btn ${fav ? "is-on" : ""}" data-fav="${s.id}" aria-label="${fav ? t("fav.remove") : t("fav.add")}" aria-pressed="${fav}">${I.star}</button>
-          <div class="price-tag">${state.maxPrice ? `<small>${t("card.from")}</small>${won(cheapest(s))}` : `<small>${t("card.rep")}</small>${won(s.price)}`}</div>
+          <div class="price-tag">${!s.menu.length ? "" : state.maxPrice ? `<small>${t("card.from")}</small>${won(cheapest(s))}` : `<small>${t("card.rep")}</small>${won(s.price)}`}</div>
         </div>
       </li>`;
   }
@@ -1659,7 +1664,8 @@ window.BizguildMaps.kakao = {
 
   /* ---------------- 칩 ---------------- */
   function renderChips() {
-    const cats = [{ key: "전체" }].concat(CATEGORIES);
+    /* '전체' 칩 없음: 아무것도 안 고르면 전체, 고른 칩을 다시 누르면 해제 */
+    const cats = CATEGORIES;
     $("#categoryChips").innerHTML = cats.map(c => `
       <button class="chip ${state.category === c.key ? "is-on" : ""}" data-cat="${c.key}" role="tab" aria-selected="${state.category === c.key}">
         ${c.color ? `<i class="dot" style="--cc:${c.color}"></i>` : ""}${esc(term(c.key))}
@@ -1815,7 +1821,7 @@ window.BizguildMaps.kakao = {
       }
     }
     if (!map) map = await BizguildMaps.schematic.create(root, opts);
-    if (map.resolve) await map.resolve(BizguildSource.landmarks.concat(state.stores.filter(x => x.address && !/가상/.test(x.address))));
+    if (map.resolve) await map.resolve(BizguildSource.landmarks.concat(state.stores.filter(x => /\d/.test(x.address) && !/가상|\(/.test(x.address))));
     map.setLanguage(term);
     renderLandmarks();
     $("#zoomIn").addEventListener("click", () => map.zoomIn());
@@ -1916,16 +1922,16 @@ window.BizguildMaps.kakao = {
           </div>
         </div>
         <ul class="info">
-          <li><span class="k">${I.won}</span><span class="v"><b>${t("detail.repMenu", { p: won(s.price) })}</b><small>${t("detail.menuCount", { n: s.menu.filter(m => !m.side).length })} · ${won(Math.min(...prices))} ~ ${won(Math.max(...prices))}</small></span></li>
+          ${!s.menu.length ? "" : `<li><span class="k">${I.won}</span><span class="v"><b>${t("detail.repMenu", { p: won(s.price) })}</b><small>${t("detail.menuCount", { n: s.menu.filter(m => !m.side).length })} · ${won(Math.min(...prices))} ~ ${won(Math.max(...prices))}</small></span></li>`}
           <li><span class="k">${I.pin}</span><span class="v">${esc(s.address)}</span></li>
           <li><span class="k">${I.clock}</span><span class="v">${esc(hoursText(s))}<small>${s.brk ? t("detail.break", { t: esc(s.brk) }) + " · " : ""}${t("detail.closed", { d: esc(term(s.closed)) })}${s.note ? " · " + esc(s.note) : ""}</small></span></li>
         </ul>
-        <section class="menu-sec">
+        ${!s.menu.length ? `<p class="data-note">${t("detail.noMenu")}</p>` : `<section class="menu-sec">
           <h3>${t("detail.menu")} <small>${state.maxPrice ? t("detail.inBudget", { n: okSet.size }) : t("detail.priceNote")}</small></h3>
           <ul class="menu-list">
             ${s.menu.map((m, i) => `<li class="${m.side ? "is-side" : state.maxPrice ? (okSet.has(i) ? "is-ok" : "is-over") : ""}"><span>${m.side ? `<i class="side">${t("detail.side")}</i>` : ""}${esc(menuName(s, i))}${i === repIdx ? `<i class="cheap">${t("detail.repBadge")}</i>` : ""}</span><span class="mp">${won(m.price)}</span></li>`).join("")}
           </ul>
-        </section>
+        </section>`}
         <p class="data-note">${t("detail.dataNote")}</p>
       </div>`;
     box.hidden = false;
@@ -2084,7 +2090,7 @@ window.BizguildMaps.kakao = {
 
     $("#categoryChips").addEventListener("click", e => {
       const b = e.target.closest("[data-cat]"); if (!b) return;
-      state.category = b.dataset.cat;
+      state.category = state.category === b.dataset.cat ? "전체" : b.dataset.cat;
       if (state.selectedId) closeDetail();
       renderChips(); renderList();
     });
