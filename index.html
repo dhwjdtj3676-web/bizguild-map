@@ -1341,6 +1341,66 @@ window.BizguildMaps.kakao = {
       tileAnimation: false
     });
 
+    /* ---- 손가락 따라 바로 커지는 핀치 줌 ----
+       카카오 기본 핀치는 손을 뗀 뒤에야 단계(레벨)가 바뀌어 늦게 반응함.
+       → 핀치 중에는 지도 화면 자체를 CSS 로 실시간 확대·축소하고,
+         손을 떼면 가장 가까운 레벨로 부드럽게 맞춘 뒤 실제 레벨을 바꿈 */
+    map.setZoomable(false);
+    (function livePinch() {
+      let g = null;                      /* 진행 중인 핀치 정보 */
+      const pts = t => [t[0], t[1]].map(p => ({ x: p.clientX, y: p.clientY }));
+      const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+      const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const local = p => { const r = box.getBoundingClientRect(); return { x: p.x - r.left, y: p.y - r.top }; };
+      const apply = (tx, ty, sc, anim) => {
+        box.style.transition = anim ? "transform .16s cubic-bezier(.2,.7,.3,1)" : "none";
+        box.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+      };
+      root.addEventListener("touchstart", e => {
+        if (e.touches.length !== 2 || g) return;
+        const [a, b] = pts(e.touches), c = local(mid(a, b));
+        g = { d0: dist(a, b), c0: c, c: c, s: 1, level: map.getLevel() };
+        map.setDraggable(false);
+        box.style.transformOrigin = `${c.x}px ${c.y}px`;
+        box.style.willChange = "transform";
+      }, { capture: true, passive: true });
+      root.addEventListener("touchmove", e => {
+        if (!g || e.touches.length < 2) return;
+        e.preventDefault();
+        const [a, b] = pts(e.touches);
+        let sc = dist(a, b) / g.d0;
+        /* 지도 레벨 범위(1~14)를 넘어가면 더 안 커지게 */
+        sc = Math.min(sc, Math.pow(2, g.level - 1)); sc = Math.max(sc, Math.pow(2, g.level - 14));
+        g.s = sc; g.c = local(mid(a, b));
+        apply(g.c.x - g.c0.x, g.c.y - g.c0.y, sc, false);
+      }, { capture: true, passive: false });
+      const finish = e => {
+        if (!g || (e.touches && e.touches.length >= 2)) return;
+        const cur = g; g = null;
+        const k = Math.round(Math.log2(cur.s));           /* 몇 단계 확대(+)/축소(-) 했는지 */
+        const snap = Math.pow(2, k);
+        const tx = cur.c.x - cur.c0.x, ty = cur.c.y - cur.c0.y;
+        apply(tx, ty, snap, true);                         /* 가까운 단계 크기로 살짝 맞춤 */
+        setTimeout(() => {
+          const proj = map.getProjection();
+          const anchor = proj.coordsFromContainerPoint(new K.Point(cur.c0.x, cur.c0.y));
+          if (k) map.setLevel(cur.level - k, { anchor });
+          /* 핀치하면서 손가락을 옮긴 만큼 지도도 이동 */
+          if (tx || ty) {
+            const p2 = map.getProjection();
+            const ctr = p2.containerPointFromCoords(map.getCenter());
+            map.setCenter(p2.coordsFromContainerPoint(new K.Point(ctr.x - tx, ctr.y - ty)));
+          }
+          box.style.transition = "none"; box.style.transform = ""; box.style.willChange = "";
+          map.setDraggable(true);
+        }, 170);
+      };
+      root.addEventListener("touchend", finish, { capture: true, passive: true });
+      root.addEventListener("touchcancel", finish, { capture: true, passive: true });
+      /* 아이패드 사파리의 페이지 전체 확대 막기 */
+      ["gesturestart", "gesturechange"].forEach(t => root.addEventListener(t, e => e.preventDefault(), { passive: false }));
+    })();
+
     const labelLevel = opts.labelLevel || 3;
     const syncLabels = () => root.classList.toggle("show-labels", map.getLevel() <= labelLevel);
     K.event.addListener(map, "zoom_changed", syncLabels);
