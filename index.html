@@ -1705,6 +1705,7 @@ window.BizguildMaps.kakao = {
   let myPos = null, watchId = null;
 
   /* 방향 표시: 나침반(휴대폰 센서)을 먼저 쓰고, 없으면 걸을 때 GPS 진행 방향 사용 */
+  const DEBUG_DIR = /[?&]debug/.test(location.search);
   let heading = null, shown = null, compassOn = false, compassAsked = false;
   /* 센서 값은 떨리고 띄엄띄엄 들어오므로, 화면은 매 프레임(초당 60번) 목표 각도를 부드럽게 따라가게 함 */
   let target = null, raf = 0;
@@ -1742,6 +1743,18 @@ window.BizguildMaps.kakao = {
     compassOn = true;
     heading = (h + screenAngle() + 360) % 360;
     applyHeading();
+    if (DEBUG_DIR) {
+      let box = document.getElementById("dirDebug");
+      if (!box) { box = document.createElement("pre"); box.id = "dirDebug";
+        box.style.cssText = "position:fixed;left:8px;top:140px;z-index:9999;margin:0;padding:8px 10px;background:rgba(0,0,0,.78);color:#fff;font:13px/1.45 monospace;border-radius:8px;pointer-events:none";
+        document.body.appendChild(box); }
+      box.textContent =
+        "나침반 원값  " + (typeof e.webkitCompassHeading === "number" ? e.webkitCompassHeading.toFixed(0) : "-") +
+        "\nalpha        " + (typeof e.alpha === "number" ? e.alpha.toFixed(0) : "-") +
+        "\nwindow.ori   " + (typeof window.orientation === "number" ? window.orientation : "-") +
+        "\nscreen.ori   " + (screen.orientation ? screen.orientation.angle + " " + screen.orientation.type : "-") +
+        "\n화면 표시     " + heading.toFixed(0);
+    }
   }
   function startCompass() {
     if (compassAsked || !window.DeviceOrientationEvent) return;
