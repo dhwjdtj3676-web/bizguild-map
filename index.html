@@ -489,6 +489,14 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
 .me-dot { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; pointer-events: none; z-index: 4; }
 .me-dot.me-dot--kakao { position: relative; margin: 0; }
 .me-dot::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; background: rgba(36,87,245,.18); animation: mePulse 2s ease-out infinite; }
+/* 내가 보는 방향: 사진 뒤로 퍼지는 부채꼴 */
+.me-cone { position: absolute; inset: -38px; border-radius: 50%; display: none; pointer-events: none;
+  background: conic-gradient(from -32deg, rgba(36,87,245,.55) 0deg, rgba(36,87,245,.55) 64deg, transparent 64deg);
+  -webkit-mask: radial-gradient(circle, #000 22%, rgba(0,0,0,.85) 45%, transparent 71%);
+          mask: radial-gradient(circle, #000 22%, rgba(0,0,0,.85) 45%, transparent 71%);
+  transform: rotate(var(--heading, 0deg)); transition: transform .25s linear; }
+.me-dot.has-heading .me-cone { display: block; }
+.me-dot.has-heading::before { animation: none; opacity: 0; }
 .me-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--primary) url("images/me.jpg") center / cover no-repeat; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--primary), 0 2px 6px rgba(0,0,0,.35); }
 @keyframes mePulse { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
 
@@ -1695,14 +1703,55 @@ window.BizguildMaps.kakao = {
 
   /* 내 위치: 버튼을 누를 때만 권한 요청, 이후 위치 따라가며 점 갱신 */
   let myPos = null, watchId = null;
+
+  /* 방향 표시: 나침반(휴대폰 센서)을 먼저 쓰고, 없으면 걸을 때 GPS 진행 방향 사용 */
+  let heading = null, shown = null, compassOn = false, compassAsked = false;
+  function applyHeading() {
+    document.querySelectorAll(".me-dot").forEach(el => {
+      if (!el.querySelector(".me-cone")) el.insertAdjacentHTML("afterbegin", '<i class="me-cone"></i>');
+      el.classList.toggle("has-heading", heading !== null);
+      if (heading === null) return;
+      /* 359°→1° 처럼 넘어갈 때 한 바퀴 거꾸로 돌지 않게 누적 각도 사용 */
+      if (shown === null) shown = heading;
+      else shown += ((heading - shown) % 360 + 540) % 360 - 180;
+      el.style.setProperty("--heading", shown + "deg");
+    });
+  }
+  function screenAngle() {
+    return (screen.orientation && typeof screen.orientation.angle === "number") ? screen.orientation.angle : (window.orientation || 0);
+  }
+  function onOrient(e) {
+    let h = null;
+    if (typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading)) h = e.webkitCompassHeading;      /* iPhone·iPad */
+    else if (e.absolute && typeof e.alpha === "number") h = 360 - e.alpha;                                               /* 안드로이드 */
+    if (h === null) return;
+    compassOn = true;
+    heading = (h + screenAngle() + 360) % 360;
+    applyHeading();
+  }
+  function startCompass() {
+    if (compassAsked || !window.DeviceOrientationEvent) return;
+    compassAsked = true;
+    window.addEventListener("deviceorientationabsolute", onOrient, true);
+    window.addEventListener("deviceorientation", onOrient, true);
+    /* iOS 는 버튼을 누른 순간에만 센서 권한을 물어볼 수 있음 (허용해야 신호가 들어옴) */
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      try { DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (e) {}
+    }
+  }
+
   function locateMe() {
     if (!navigator.geolocation) { toast(t("loc.unavailable")); return; }
+    startCompass();
     if (myPos) { map.focus(myPos.lat, myPos.lng, { targetY: focusTargetY(), zoom: "close" }); }
     if (watchId !== null) return;
     let first = !myPos;
     watchId = navigator.geolocation.watchPosition(p => {
       myPos = { lat: p.coords.latitude, lng: p.coords.longitude };
       map.setUser(myPos.lat, myPos.lng);
+      const gh = p.coords.heading, sp = p.coords.speed;
+      if (!compassOn && typeof gh === "number" && !isNaN(gh) && sp > 0.6) heading = gh;   /* 걷는 중일 때만 */
+      applyHeading();
       $("#locateMe").classList.add("is-active");
       if (first) { first = false; map.focus(myPos.lat, myPos.lng, { targetY: focusTargetY(), zoom: "close" }); }
     }, err => {
