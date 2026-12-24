@@ -1353,7 +1353,7 @@ window.BizguildMaps.kakao = {
       const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) || 1;
       const local = p => { const r = box.getBoundingClientRect(); return { x: p.x - r.left, y: p.y - r.top }; };
       const apply = (tx, ty, sc, anim) => {
-        box.style.transition = anim ? "transform .16s cubic-bezier(.2,.7,.3,1)" : "none";
+        box.style.transition = anim ? `transform ${anim}ms ease-out` : "none";
         box.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
       };
       root.addEventListener("touchstart", e => {
@@ -1380,8 +1380,11 @@ window.BizguildMaps.kakao = {
         const k = Math.round(Math.log2(cur.s));           /* 몇 단계 확대(+)/축소(-) 했는지 */
         const snap = Math.pow(2, k);
         const tx = cur.c.x - cur.c0.x, ty = cur.c.y - cur.c0.y;
-        apply(tx, ty, snap, true);                         /* 가까운 단계 크기로 살짝 맞춤 */
-        setTimeout(() => {
+        /* 가까운 단계 크기와 차이가 작으면 바로, 크면 아주 짧게(최대 0.07초) 맞춤 */
+        const gap = Math.abs(Math.log2(cur.s) - k);
+        const ms = gap < 0.08 ? 0 : Math.round(30 + gap * 80);
+        apply(tx, ty, snap, ms);
+        const commit = () => {
           const proj = map.getProjection();
           const anchor = proj.coordsFromContainerPoint(new K.Point(cur.c0.x, cur.c0.y));
           if (k) map.setLevel(cur.level - k, { anchor });
@@ -1393,7 +1396,8 @@ window.BizguildMaps.kakao = {
           }
           box.style.transition = "none"; box.style.transform = ""; box.style.willChange = "";
           map.setDraggable(true);
-        }, 170);
+        };
+        if (ms) setTimeout(commit, ms); else commit();
       };
       root.addEventListener("touchend", finish, { capture: true, passive: true });
       root.addEventListener("touchcancel", finish, { capture: true, passive: true });
