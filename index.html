@@ -494,7 +494,7 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
   background: conic-gradient(from -32deg, rgba(36,87,245,.55) 0deg, rgba(36,87,245,.55) 64deg, transparent 64deg);
   -webkit-mask: radial-gradient(circle, #000 22%, rgba(0,0,0,.85) 45%, transparent 71%);
           mask: radial-gradient(circle, #000 22%, rgba(0,0,0,.85) 45%, transparent 71%);
-  transform: rotate(var(--heading, 0deg)); transition: transform .25s linear; }
+  will-change: transform; }
 .me-dot.has-heading .me-cone { display: block; }
 .me-dot.has-heading::before { animation: none; opacity: 0; }
 .me-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--primary) url("images/me.jpg") center / cover no-repeat; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--primary), 0 2px 6px rgba(0,0,0,.35); }
@@ -1706,16 +1706,27 @@ window.BizguildMaps.kakao = {
 
   /* 방향 표시: 나침반(휴대폰 센서)을 먼저 쓰고, 없으면 걸을 때 GPS 진행 방향 사용 */
   let heading = null, shown = null, compassOn = false, compassAsked = false;
+  /* 센서 값은 떨리고 띄엄띄엄 들어오므로, 화면은 매 프레임(초당 60번) 목표 각도를 부드럽게 따라가게 함 */
+  let target = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (target === null) return;
+    if (shown === null) shown = target;
+    const d = target - shown;
+    shown += d * 0.2;                                   /* 남은 각도의 20%씩 다가감 → 감속하며 자연스럽게 멈춤 */
+    document.querySelectorAll(".me-cone").forEach(c => { c.style.transform = `rotate(${shown}deg)`; });
+    if (Math.abs(d) > 0.05) raf = requestAnimationFrame(frame);
+  }
   function applyHeading() {
     document.querySelectorAll(".me-dot").forEach(el => {
       if (!el.querySelector(".me-cone")) el.insertAdjacentHTML("afterbegin", '<i class="me-cone"></i>');
       el.classList.toggle("has-heading", heading !== null);
-      if (heading === null) return;
-      /* 359°→1° 처럼 넘어갈 때 한 바퀴 거꾸로 돌지 않게 누적 각도 사용 */
-      if (shown === null) shown = heading;
-      else shown += ((heading - shown) % 360 + 540) % 360 - 180;
-      el.style.setProperty("--heading", shown + "deg");
     });
+    if (heading === null) return;
+    /* 359°→1° 처럼 넘어갈 때 한 바퀴 거꾸로 돌지 않게 가장 가까운 쪽으로 목표를 잡음 */
+    const base = target === null ? heading : target;
+    target = base + ((heading - base) % 360 + 540) % 360 - 180;
+    if (!raf) raf = requestAnimationFrame(frame);
   }
   function screenAngle() {
     return (screen.orientation && typeof screen.orientation.angle === "number") ? screen.orientation.angle : (window.orientation || 0);
