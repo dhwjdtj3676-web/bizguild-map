@@ -1,1 +1,1 @@
-# bizguild-map
+# 경영학길드맵
