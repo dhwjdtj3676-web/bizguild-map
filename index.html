@@ -1741,7 +1741,10 @@ window.BizguildMaps.kakao = {
     else if (e.absolute && typeof e.alpha === "number") h = 360 - e.alpha;                                               /* 안드로이드 */
     if (h === null) return;
     compassOn = true;
-    heading = (h + screenAngle() + 360) % 360;
+    /* iPhone·iPad 의 webkitCompassHeading 은 이미 지금 화면 방향 기준이라 더하면 안 됨 (가로에서 90° 틀어지던 원인).
+       안드로이드 alpha 는 기기 기준이라 화면 회전 각도를 더해 줌 */
+    const iosCompass = typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading);
+    heading = (h + (iosCompass ? 0 : screenAngle()) + 360) % 360;
     applyHeading();
     if (DEBUG_DIR) {
       let box = document.getElementById("dirDebug");
