@@ -1728,8 +1728,11 @@ window.BizguildMaps.kakao = {
     target = base + ((heading - base) % 360 + 540) % 360 - 180;
     if (!raf) raf = requestAnimationFrame(frame);
   }
+  /* 화면을 돌린 각도. 아이패드 사파리는 screen.orientation 이 가로를 0°로 보고해서 세로일 때 90° 어긋남
+     → iPhone·iPad 는 기기 세로 기준인 window.orientation 을 우선 사용 */
   function screenAngle() {
-    return (screen.orientation && typeof screen.orientation.angle === "number") ? screen.orientation.angle : (window.orientation || 0);
+    if (typeof window.orientation === "number") return window.orientation;
+    return (screen.orientation && typeof screen.orientation.angle === "number") ? screen.orientation.angle : 0;
   }
   function onOrient(e) {
     let h = null;
