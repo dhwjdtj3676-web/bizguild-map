@@ -363,6 +363,25 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
 .page-head h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .page-sub { margin: 4px 0 0; color: var(--ink-3); font-size: 13.5px; }
 .page-body { padding: 12px 0 28px; }
+/* AI 추천 */
+.ai-view.is-active { display: flex; flex-direction: column; }
+.ai-view .page-body { flex: 1; overflow-y: auto; padding: 14px 14px 18px; -webkit-overflow-scrolling: touch; }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ai-chips button { height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-1); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.ai-msg { max-width: 88%; margin: 8px 0; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; }
+.ai-msg--me { margin-left: auto; background: var(--primary); color: #fff; border-bottom-right-radius: 5px; }
+.ai-msg--bot { background: #fff; color: var(--ink); box-shadow: var(--shadow-1); border-bottom-left-radius: 5px; }
+.ai-msg--bot.is-wait { color: var(--ink-3); }
+.ai-picks { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 8px; }
+.ai-pick { display: block; padding: 12px 14px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-1); cursor: pointer; border-left: 4px solid var(--primary); }
+.ai-pick b { font-size: 15px; }
+.ai-pick .ai-menu { margin-top: 3px; font-size: 13.5px; font-weight: 700; color: var(--primary); }
+.ai-pick .ai-why { margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+.ai-pick .ai-meta { margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+.ai-form { flex: none; display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid var(--line); }
+.ai-form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 15px; }
+.ai-form button { flex: none; height: 44px; padding: 0 16px; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 700; font-size: 14.5px; }
+.ai-form button:disabled { opacity: .5; }
 #favList { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 #favList:empty { display: none; }
 
@@ -416,7 +435,7 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
   height: calc(var(--tabbar-h) + var(--safe-b));
   padding-bottom: var(--safe-b);
   background: #fff; border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
 }
 .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #A3A8B1; font-size: 11px; font-weight: 600; }
 .tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
@@ -613,6 +632,27 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
     </section>
 
     <!-- ===================== 제보 탭 ===================== -->
+    <section class="view page ai-view" id="view-ai" data-view="ai">
+      <header class="page-head">
+        <div class="page-head-row">
+          <h1 data-i18n="ai.title"></h1>
+          <button class="lang-btn lang-btn--line" data-lang-open data-i18n-aria="lang.title">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5s1.1-6.1 3.4-8.5Z"/></svg>
+            <span data-lang-short>KO</span>
+          </button>
+        </div>
+        <p class="page-sub" data-i18n="ai.sub"></p>
+      </header>
+      <div class="page-body" id="aiBody">
+        <div class="ai-chips" id="aiChips"></div>
+        <div id="aiLog"></div>
+      </div>
+      <form class="ai-form" id="aiForm" autocomplete="off">
+        <input id="aiInput" type="text" maxlength="150" enterkeyhint="send" data-i18n-ph="ai.ph" />
+        <button type="submit" id="aiSend" data-i18n="ai.send"></button>
+      </form>
+    </section>
+
     <section class="view page" id="view-report" data-view="report">
       <header class="page-head">
         <div class="page-head-row">
@@ -687,6 +727,10 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
         <svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z"/></svg>
         <span data-i18n="tab.fav"></span>
         <i class="tab-badge" id="favBadge" hidden></i>
+      </button>
+      <button class="tab" data-go="ai">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9Z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8Z"/></svg>
+        <span data-i18n="tab.ai"></span>
       </button>
       <button class="tab" data-go="report">
         <svg viewBox="0 0 24 24"><path d="M12 20s-6.5-5.7-6.5-10.6A6.5 6.5 0 0 1 18.5 9.4C18.5 14.3 12 20 12 20Z"/><path d="M12 6.8v5.4M9.3 9.5h5.4"/></svg>
@@ -794,7 +838,7 @@ window.BIZGUILD_I18N = {
       "report.mine": "내 제보 내역", "report.pending": "검토 대기",
       "err.name": "가게 이름을 입력해 주세요.", "err.category": "카테고리를 선택해 주세요.", "err.area": "가까운 곳을 선택해 주세요.",
       "err.address": "주소나 위치를 알려주세요.", "err.menuName": "메뉴 이름도 함께 입력해 주세요.", "err.price": "메뉴 가격을 입력해 주세요.",
-      "tab.map": "지도", "tab.fav": "즐겨찾기", "tab.report": "제보",
+      "tab.map": "지도", "tab.fav": "즐겨찾기", "tab.report": "제보", "tab.ai": "AI 추천", "ai.title": "AI 메뉴 추천", "ai.sub": "먹고 싶은 걸 편하게 말해 줘요. 근처 가게 중에서 골라 줄게요.", "ai.ph": "예) 만원 이하로 따뜻한 국물", "ai.send": "보내기", "ai.wait": "고르는 중…", "ai.err": "지금은 추천을 못 받았어요. 잠시 후 다시 해 주세요.", "ai.nokey": "AI 추천은 준비 중이에요. 조금만 기다려 주세요!", "ai.hello": "안녕! 뭐 먹고 싶어? 예산, 메뉴 종류, 매운 정도, 혼밥 여부 같은 걸 말해 주면 근처 가게에서 골라 줄게.", "ai.ex": "만원 이하로 따뜻한 국물|혼밥하기 좋은 곳|매운 거 땡겨|지금 열려 있는 가성비 좋은 곳|고덕역 근처 면 요리",
       "currency.suffix": "원"
     },
     en: {
@@ -831,7 +875,7 @@ window.BIZGUILD_I18N = {
       "report.mine": "My reports", "report.pending": "In review",
       "err.name": "Please enter the place name.", "err.category": "Please choose a category.", "err.area": "Please choose a nearby area.",
       "err.address": "Please enter an address or directions.", "err.menuName": "Please add the dish name too.", "err.price": "Please enter the price.",
-      "tab.map": "Map", "tab.fav": "Favorites", "tab.report": "Report",
+      "tab.map": "Map", "tab.fav": "Favorites", "tab.report": "Report", "tab.ai": "AI Picks", "ai.title": "AI menu picks", "ai.sub": "Tell us what you feel like eating. We'll pick from nearby places.", "ai.ph": "e.g. warm soup under 10,000 won", "ai.send": "Send", "ai.wait": "Picking…", "ai.err": "Couldn't get picks right now. Please try again soon.", "ai.nokey": "AI picks are coming soon!", "ai.hello": "Hi! What are you in the mood for? Tell me your budget, food type, spice level or if you're eating alone.", "ai.ex": "Warm soup under 10,000 won|Good for eating alone|Something spicy|Cheap and open now|Noodles near Godeok Stn.",
       "currency.suffix": "₩"
     },
     zh: {
@@ -868,7 +912,7 @@ window.BIZGUILD_I18N = {
       "report.mine": "我的报告", "report.pending": "审核中",
       "err.name": "请输入店铺名称。", "err.category": "请选择类别。", "err.area": "请选择附近位置。",
       "err.address": "请输入地址或位置说明。", "err.menuName": "请同时输入菜品名称。", "err.price": "请输入价格。",
-      "tab.map": "地图", "tab.fav": "收藏", "tab.report": "报告",
+      "tab.map": "地图", "tab.fav": "收藏", "tab.report": "报告", "tab.ai": "AI推荐", "ai.title": "AI 菜单推荐", "ai.sub": "说说你想吃什么，我们从附近店铺里帮你挑。", "ai.ph": "例）一万韩元以内的热汤", "ai.send": "发送", "ai.wait": "挑选中…", "ai.err": "暂时无法推荐，请稍后再试。", "ai.nokey": "AI 推荐即将上线！", "ai.hello": "你好！想吃什么？告诉我预算、种类、辣度或是否一个人吃。", "ai.ex": "一万韩元以内的热汤|适合一个人吃|想吃辣的|现在营业又便宜|高德站附近的面",
       "currency.suffix": "₩"
     },
     ja: {
@@ -905,7 +949,7 @@ window.BIZGUILD_I18N = {
       "report.mine": "自分の投稿", "report.pending": "確認待ち",
       "err.name": "店名を入力してください。", "err.category": "カテゴリーを選んでください。", "err.area": "近くの場所を選んでください。",
       "err.address": "住所または場所を入力してください。", "err.menuName": "メニュー名も入力してください。", "err.price": "価格を入力してください。",
-      "tab.map": "地図", "tab.fav": "お気に入り", "tab.report": "投稿",
+      "tab.map": "地図", "tab.fav": "お気に入り", "tab.report": "投稿", "tab.ai": "AIおすすめ", "ai.title": "AI メニューおすすめ", "ai.sub": "食べたいものを気軽に話してね。近くのお店から選びます。", "ai.ph": "例）1万ウォン以下の温かいスープ", "ai.send": "送信", "ai.wait": "選んでいます…", "ai.err": "今はおすすめできませんでした。少ししてからもう一度どうぞ。", "ai.nokey": "AIおすすめは準備中です！", "ai.hello": "こんにちは！何が食べたい？予算や種類、辛さ、一人かどうかを教えてね。", "ai.ex": "1万ウォン以下の温かいスープ|一人で入りやすい店|辛いものが食べたい|今開いていて安い店|コドク駅近くの麺",
       "currency.suffix": "₩"
     }
   },
@@ -2198,6 +2242,63 @@ window.BizguildMaps.kakao = {
     renderMarkers(visibleStores());
   }
 
+  /* ---------------- AI 메뉴 추천 ----------------
+     학생이 쓴 요청 + 가게 목록을 제보용 Apps Script 로 보내면, 거기서 Gemini 가 목록 안에서만 골라 줌 */
+  const ai = { busy: false, started: false };
+  function aiCatalog() {
+    return state.stores.filter(s => s.category === "식당").map(s => {
+      const menu = s.menu.filter(m => !m.side && m.price > 0).map(m => `${m.name} ${m.price}`).join(", ");
+      return [s.id, s.name, zoneOf(s) === "godeok" ? "고덕" : "명일", openStatus(s).text, s.closed || "-", s.brk || "-", menu || "메뉴 정보 없음"].join(" | ");
+    }).join("\n");
+  }
+  function aiScroll() { const b = $("#aiBody"); b.scrollTop = b.scrollHeight; }
+  function aiSay(text, who, extra = "") {
+    $("#aiLog").insertAdjacentHTML("beforeend", `<div class="ai-msg ai-msg--${who}">${esc(text)}</div>${extra}`);
+    aiScroll();
+    return $("#aiLog").lastElementChild;
+  }
+  function aiStart() {
+    $("#aiChips").innerHTML = t("ai.ex").split("|").map(x => `<button type="button" data-ai-ex="${esc(x)}">${esc(x)}</button>`).join("");
+    if (!ai.started) { ai.started = true; aiSay(t("ai.hello"), "bot"); }
+  }
+  async function aiAsk(q) {
+    q = String(q || "").trim();
+    if (!q || ai.busy) return;
+    ai.busy = true; $("#aiSend").disabled = true; $("#aiInput").value = "";
+    aiSay(q, "me");
+    const wait = aiSay(t("ai.wait"), "bot"); wait.classList.add("is-wait");
+    const days = ["일", "월", "화", "수", "목", "금", "토"], d = new Date();
+    try {
+      if (!CFG.REPORT_URL) throw new Error("nokey");
+      const res = await fetch(CFG.REPORT_URL, {
+        method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ type: "recommend", q, lang: state.lang, zone: state.zone === "godeok" ? "고덕" : "명일",
+          now: `${days[d.getDay()]}요일 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`, catalog: aiCatalog() })
+      });
+      const r = await res.json();
+      if (r.error) throw new Error(r.error);
+      const picks = (r.picks || []).filter(p => state.byId[p.id]).slice(0, 3);
+      const cards = picks.length ? `<ul class="ai-picks">${picks.map(p => {
+        const s = state.byId[p.id], st = openStatus(s);
+        return `<li class="store ai-pick" data-id="${s.id}"><b>${esc(storeName(s))}</b>
+          ${p.menu ? `<div class="ai-menu">${esc(p.menu)}${p.price ? " · " + won(Number(p.price)) : ""}</div>` : ""}
+          ${p.why ? `<div class="ai-why">${esc(p.why)}</div>` : ""}
+          <div class="ai-meta">${esc(term(s.area))} · ${esc(st.text)}</div></li>`;
+      }).join("")}</ul>` : "";
+      wait.remove();
+      aiSay(r.reply || t("ai.err"), "bot", cards);
+    } catch (e) {
+      wait.remove();
+      aiSay(e.message === "nokey" ? t("ai.nokey") : t("ai.err"), "bot");
+    } finally {
+      ai.busy = false; $("#aiSend").disabled = false;
+    }
+  }
+  function bindAI() {
+    $("#aiForm").addEventListener("submit", e => { e.preventDefault(); aiAsk($("#aiInput").value); });
+    $("#aiChips").addEventListener("click", e => { const b = e.target.closest("[data-ai-ex]"); if (b) aiAsk(b.dataset.aiEx); });
+  }
+
   /* ---------------- 탭 ---------------- */
   function goTab(tab) {
     state.tab = tab;
@@ -2205,6 +2306,7 @@ window.BizguildMaps.kakao = {
     $$(".tab").forEach(b => b.classList.toggle("is-active", b.dataset.go === tab));
     if (tab === "map") { setSheet(state.sheet); map && map.relayout(); }
     if (tab === "fav") renderFavs();
+    if (tab === "ai") aiStart();
   }
 
   /* ---------------- 언어 선택 ---------------- */
@@ -2407,6 +2509,7 @@ window.BizguildMaps.kakao = {
     renderReports();
     bindSheet();
     bindUI();
+    bindAI();
     bindReport();
     setSheet("peek");
 
