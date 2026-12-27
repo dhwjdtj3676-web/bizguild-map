@@ -378,11 +378,19 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
 .hm-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .hm-kpi b { display: block; height: 28px; line-height: 28px; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
 .hm-kpi span { font-size: 12px; color: var(--ink-2); }
-.hm-bars { display: grid; gap: 9px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
-.hm-bar { display: grid; grid-template-columns: 76px 1fr 46px; align-items: center; gap: 8px; font-size: 13px; }
-.hm-bar i { display: block; height: 12px; border-radius: 0 4px 4px 0; background: var(--primary); }
-.hm-bar.is-etc i { background: #B9BEC7; }
-.hm-bar em { font-style: normal; font-weight: 700; text-align: right; }
+.hm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.hm-chips button { height: 36px; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-1); font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+.hm-chips button.is-on { background: var(--ink); color: #fff; }
+.hm-avg { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.hm-save { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.hm-cmp { list-style: none; margin: 14px 0 0; padding: 0; }
+.hm-cmp .hm-cr { display: block; padding: 11px 0; border: 0; border-top: 1px solid var(--line); cursor: pointer; }
+.hm-cl { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-2); }
+.hm-cl b, .hm-cl strong { font-size: 14.5px; color: var(--ink); }
+.hm-cl strong { flex: none; }
+.hm-cr i { display: block; height: 8px; margin: 6px 0; border-radius: 0 4px 4px 0; background: #C9CDD4; }
+.hm-cr.is-best i { background: var(--primary); }
+.hm-cr.is-best strong { color: var(--primary); }
 .hm-src { margin: 10px 2px 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
 .hm-top3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .hm-top3 .hm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-1); cursor: pointer; }
@@ -872,7 +880,7 @@ window.BIZGUILD_I18N = {
       "report.mine": "내 제보 내역", "report.pending": "검토 대기",
       "err.name": "가게 이름을 입력해 주세요.", "err.category": "카테고리를 선택해 주세요.", "err.area": "가까운 곳을 선택해 주세요.",
       "err.address": "주소나 위치를 알려주세요.", "err.menuName": "메뉴 이름도 함께 입력해 주세요.", "err.price": "메뉴 가격을 입력해 주세요.",
-      "tab.home": "홈", "home.h1": "오늘 밥값, 얼마까지 돼?", "home.sub": "예산을 누르면 먹을 수 있는 곳만 지도에 보여 줘요.", "home.under": "{p} 이하", "home.cnt": "{n}곳", "home.mkt": "우리 동네 외식 상권", "home.k1": "외식업 가게", "home.k2": "2년 전보다", "home.k3": "프랜차이즈", "home.src": "명일1·2동, 업종 비율은 가게 수 기준. 출처: 서울시 상권분석서비스(2026년 2분기)", "home.price": "우리가 조사한 밥값", "home.p1": "메뉴 중간 가격", "home.p2": "만 원 이하 메뉴", "home.p3": "지금 영업 중", "home.psrc": "직접 조사한 식당 {n}곳 중 가격을 확인한 메뉴 {m}개 기준", "home.top": "메뉴 가격이 낮은 가게", "home.mid": "중간 가격", "home.go": "지도에서 가게 찾기", "home.ind": "한식|커피·음료|분식|제과점|패스트푸드|호프·주점|그 외", "home.places": "{n}곳", "tab.map": "지도", "tab.fav": "즐겨찾기", "tab.report": "제보", "tab.ai": "AI 추천", "ai.title": "AI 메뉴 추천", "ai.sub": "먹고 싶은 걸 편하게 말해 줘요. 근처 가게 중에서 골라 줄게요.", "ai.ph": "예) 만원 이하로 따뜻한 국물", "ai.send": "보내기", "ai.wait": "고르는 중…", "ai.err": "지금은 추천을 못 받았어요. 잠시 후 다시 해 주세요.", "ai.nokey": "AI 추천은 준비 중이에요. 조금만 기다려 주세요!", "ai.hello": "안녕! 뭐 먹고 싶어? 예산, 메뉴 종류, 매운 정도, 혼밥 여부 같은 걸 말해 주면 근처 가게에서 골라 줄게.", "ai.ex": "만원 이하로 따뜻한 국물|혼밥하기 좋은 곳|매운 거 땡겨|지금 열려 있는 가성비 좋은 곳|고덕역 근처 면 요리",
+      "tab.home": "홈", "home.h1": "오늘 밥값, 얼마까지 돼?", "home.sub": "예산을 누르면 먹을 수 있는 곳만 지도에 보여 줘요.", "home.under": "{p} 이하", "home.cnt": "{n}곳", "home.cmp": "같은 메뉴, 어디가 제일 싸?", "home.cavg": "{n}곳 평균 {p}", "home.csave": "제일 싼 곳에서 먹으면 한 번에 {a} 아껴요. 일주일에 두 번이면 한 달에 약 {b}이에요.", "home.less": "평균보다 {p} 싸요", "home.more": "평균보다 {p} 비싸요", "home.same": "딱 평균이에요", "home.csrc": "직접 조사한 메뉴판에서 가게마다 제일 싼 기본 메뉴끼리 비교했어요.", "home.cm": "국밥|돈까스|우동|덮밥|냉면|라멘", "home.price": "우리가 조사한 밥값", "home.p1": "메뉴 중간 가격", "home.p2": "만 원 이하 메뉴", "home.p3": "지금 영업 중", "home.psrc": "직접 조사한 식당 {n}곳 중 가격을 확인한 메뉴 {m}개 기준", "home.top": "메뉴 가격이 낮은 가게", "home.mid": "중간 가격", "home.go": "지도에서 가게 찾기", "home.places": "{n}곳", "tab.map": "지도", "tab.fav": "즐겨찾기", "tab.report": "제보", "tab.ai": "AI 추천", "ai.title": "AI 메뉴 추천", "ai.sub": "먹고 싶은 걸 편하게 말해 줘요. 근처 가게 중에서 골라 줄게요.", "ai.ph": "예) 만원 이하로 따뜻한 국물", "ai.send": "보내기", "ai.wait": "고르는 중…", "ai.err": "지금은 추천을 못 받았어요. 잠시 후 다시 해 주세요.", "ai.nokey": "AI 추천은 준비 중이에요. 조금만 기다려 주세요!", "ai.hello": "안녕! 뭐 먹고 싶어? 예산, 메뉴 종류, 매운 정도, 혼밥 여부 같은 걸 말해 주면 근처 가게에서 골라 줄게.", "ai.ex": "만원 이하로 따뜻한 국물|혼밥하기 좋은 곳|매운 거 땡겨|지금 열려 있는 가성비 좋은 곳|고덕역 근처 면 요리",
       "currency.suffix": "원"
     },
     en: {
@@ -909,7 +917,7 @@ window.BIZGUILD_I18N = {
       "report.mine": "My reports", "report.pending": "In review",
       "err.name": "Please enter the place name.", "err.category": "Please choose a category.", "err.area": "Please choose a nearby area.",
       "err.address": "Please enter an address or directions.", "err.menuName": "Please add the dish name too.", "err.price": "Please enter the price.",
-      "tab.home": "Home", "home.h1": "What's your meal budget today?", "home.sub": "Tap a budget to see only places you can afford.", "home.under": "Under {p}", "home.cnt": "{n} places", "home.mkt": "Our local food market", "home.k1": "Food businesses", "home.k2": "vs 2 years ago", "home.k3": "Franchises", "home.src": "Myeongil 1 & 2-dong, share by number of stores. Source: Seoul Commercial Area Analysis Service (Q2 2026)", "home.price": "Meal prices we surveyed", "home.p1": "Median price", "home.p2": "Under ₩10,000", "home.p3": "Open now", "home.psrc": "Based on {m} priced menu items at {n} restaurants we surveyed", "home.top": "Lowest-priced places", "home.mid": "Median price", "home.go": "Find places on the map", "home.ind": "Korean|Coffee|Snack food|Bakery|Fast food|Pubs|Others", "home.places": "{n}", "tab.map": "Map", "tab.fav": "Favorites", "tab.report": "Report", "tab.ai": "AI Picks", "ai.title": "AI menu picks", "ai.sub": "Tell us what you feel like eating. We'll pick from nearby places.", "ai.ph": "e.g. warm soup under 10,000 won", "ai.send": "Send", "ai.wait": "Picking…", "ai.err": "Couldn't get picks right now. Please try again soon.", "ai.nokey": "AI picks are coming soon!", "ai.hello": "Hi! What are you in the mood for? Tell me your budget, food type, spice level or if you're eating alone.", "ai.ex": "Warm soup under 10,000 won|Good for eating alone|Something spicy|Cheap and open now|Noodles near Godeok Stn.",
+      "tab.home": "Home", "home.h1": "What's your meal budget today?", "home.sub": "Tap a budget to see only places you can afford.", "home.under": "Under {p}", "home.cnt": "{n} places", "home.cmp": "Same dish, who's cheapest?", "home.cavg": "Average of {n} places: {p}", "home.csave": "Pick the cheapest and save {a} per meal. Twice a week, that's about {b} a month.", "home.less": "{p} below average", "home.more": "{p} above average", "home.same": "Right at average", "home.csrc": "Compares each place's cheapest basic version, from menus we surveyed.", "home.cm": "Gukbap|Pork cutlet|Udon|Rice bowl|Cold noodles|Ramen", "home.price": "Meal prices we surveyed", "home.p1": "Median price", "home.p2": "Under ₩10,000", "home.p3": "Open now", "home.psrc": "Based on {m} priced menu items at {n} restaurants we surveyed", "home.top": "Lowest-priced places", "home.mid": "Median price", "home.go": "Find places on the map", "home.places": "{n}", "tab.map": "Map", "tab.fav": "Favorites", "tab.report": "Report", "tab.ai": "AI Picks", "ai.title": "AI menu picks", "ai.sub": "Tell us what you feel like eating. We'll pick from nearby places.", "ai.ph": "e.g. warm soup under 10,000 won", "ai.send": "Send", "ai.wait": "Picking…", "ai.err": "Couldn't get picks right now. Please try again soon.", "ai.nokey": "AI picks are coming soon!", "ai.hello": "Hi! What are you in the mood for? Tell me your budget, food type, spice level or if you're eating alone.", "ai.ex": "Warm soup under 10,000 won|Good for eating alone|Something spicy|Cheap and open now|Noodles near Godeok Stn.",
       "currency.suffix": "₩"
     },
     zh: {
@@ -946,7 +954,7 @@ window.BIZGUILD_I18N = {
       "report.mine": "我的报告", "report.pending": "审核中",
       "err.name": "请输入店铺名称。", "err.category": "请选择类别。", "err.area": "请选择附近位置。",
       "err.address": "请输入地址或位置说明。", "err.menuName": "请同时输入菜品名称。", "err.price": "请输入价格。",
-      "tab.home": "首页", "home.h1": "今天吃饭预算多少？", "home.sub": "点击预算，地图只显示吃得起的店。", "home.under": "{p}以内", "home.cnt": "{n}家", "home.mkt": "附近餐饮商圈", "home.k1": "餐饮店", "home.k2": "较两年前", "home.k3": "连锁店", "home.src": "明逸1·2洞，按店铺数计算。来源：首尔市商圈分析服务（2026年第2季度）", "home.price": "我们调查的餐费", "home.p1": "价格中位数", "home.p2": "一万韩元以内", "home.p3": "营业中", "home.psrc": "基于我们调查的{n}家餐厅的{m}个菜单", "home.top": "价格较低的店", "home.mid": "价格中位数", "home.go": "在地图上找店", "home.ind": "韩餐|咖啡饮料|小吃|面包店|快餐|酒馆|其他", "home.places": "{n}家", "tab.map": "地图", "tab.fav": "收藏", "tab.report": "报告", "tab.ai": "AI推荐", "ai.title": "AI 菜单推荐", "ai.sub": "说说你想吃什么，我们从附近店铺里帮你挑。", "ai.ph": "例）一万韩元以内的热汤", "ai.send": "发送", "ai.wait": "挑选中…", "ai.err": "暂时无法推荐，请稍后再试。", "ai.nokey": "AI 推荐即将上线！", "ai.hello": "你好！想吃什么？告诉我预算、种类、辣度或是否一个人吃。", "ai.ex": "一万韩元以内的热汤|适合一个人吃|想吃辣的|现在营业又便宜|高德站附近的面",
+      "tab.home": "首页", "home.h1": "今天吃饭预算多少？", "home.sub": "点击预算，地图只显示吃得起的店。", "home.under": "{p}以内", "home.cnt": "{n}家", "home.cmp": "同样的菜，哪家最便宜？", "home.cavg": "{n}家平均 {p}", "home.csave": "选最便宜的一次可省{a}，每周两次一个月约省{b}。", "home.less": "比平均便宜{p}", "home.more": "比平均贵{p}", "home.same": "正好平均价", "home.csrc": "根据我们调查的菜单，比较各店最便宜的基本款。", "home.cm": "汤饭|炸猪排|乌冬面|盖饭|冷面|拉面", "home.price": "我们调查的餐费", "home.p1": "价格中位数", "home.p2": "一万韩元以内", "home.p3": "营业中", "home.psrc": "基于我们调查的{n}家餐厅的{m}个菜单", "home.top": "价格较低的店", "home.mid": "价格中位数", "home.go": "在地图上找店", "home.places": "{n}家", "tab.map": "地图", "tab.fav": "收藏", "tab.report": "报告", "tab.ai": "AI推荐", "ai.title": "AI 菜单推荐", "ai.sub": "说说你想吃什么，我们从附近店铺里帮你挑。", "ai.ph": "例）一万韩元以内的热汤", "ai.send": "发送", "ai.wait": "挑选中…", "ai.err": "暂时无法推荐，请稍后再试。", "ai.nokey": "AI 推荐即将上线！", "ai.hello": "你好！想吃什么？告诉我预算、种类、辣度或是否一个人吃。", "ai.ex": "一万韩元以内的热汤|适合一个人吃|想吃辣的|现在营业又便宜|高德站附近的面",
       "currency.suffix": "₩"
     },
     ja: {
@@ -983,7 +991,7 @@ window.BIZGUILD_I18N = {
       "report.mine": "自分の投稿", "report.pending": "確認待ち",
       "err.name": "店名を入力してください。", "err.category": "カテゴリーを選んでください。", "err.area": "近くの場所を選んでください。",
       "err.address": "住所または場所を入力してください。", "err.menuName": "メニュー名も入力してください。", "err.price": "価格を入力してください。",
-      "tab.home": "ホーム", "home.h1": "今日のごはん代、いくらまで？", "home.sub": "予算を押すと、食べられるお店だけ地図に出ます。", "home.under": "{p}以下", "home.cnt": "{n}店", "home.mkt": "近所の外食市場", "home.k1": "飲食店", "home.k2": "2年前より", "home.k3": "チェーン店", "home.src": "明逸1・2洞、店舗数ベース。出典：ソウル市商圏分析サービス（2026年第2四半期）", "home.price": "調べたごはん代", "home.p1": "中央価格", "home.p2": "1万ウォン以下", "home.p3": "営業中", "home.psrc": "調査した食堂{n}店のメニュー{m}個が基準", "home.top": "価格が安めのお店", "home.mid": "中央価格", "home.go": "地図でお店を探す", "home.ind": "韓国料理|コーヒー|粉食|パン屋|ファストフード|居酒屋|その他", "home.places": "{n}店", "tab.map": "地図", "tab.fav": "お気に入り", "tab.report": "投稿", "tab.ai": "AIおすすめ", "ai.title": "AI メニューおすすめ", "ai.sub": "食べたいものを気軽に話してね。近くのお店から選びます。", "ai.ph": "例）1万ウォン以下の温かいスープ", "ai.send": "送信", "ai.wait": "選んでいます…", "ai.err": "今はおすすめできませんでした。少ししてからもう一度どうぞ。", "ai.nokey": "AIおすすめは準備中です！", "ai.hello": "こんにちは！何が食べたい？予算や種類、辛さ、一人かどうかを教えてね。", "ai.ex": "1万ウォン以下の温かいスープ|一人で入りやすい店|辛いものが食べたい|今開いていて安い店|コドク駅近くの麺",
+      "tab.home": "ホーム", "home.h1": "今日のごはん代、いくらまで？", "home.sub": "予算を押すと、食べられるお店だけ地図に出ます。", "home.under": "{p}以下", "home.cnt": "{n}店", "home.cmp": "同じメニュー、どこが一番安い？", "home.cavg": "{n}店の平均 {p}", "home.csave": "一番安い店なら1回{a}お得。週2回なら月に約{b}です。", "home.less": "平均より{p}安い", "home.more": "平均より{p}高い", "home.same": "ちょうど平均", "home.csrc": "調査したメニュー表から、各店で一番安い基本メニュー同士を比較しました。", "home.cm": "クッパ|とんかつ|うどん|丼|冷麺|ラーメン", "home.price": "調べたごはん代", "home.p1": "中央価格", "home.p2": "1万ウォン以下", "home.p3": "営業中", "home.psrc": "調査した食堂{n}店のメニュー{m}個が基準", "home.top": "価格が安めのお店", "home.mid": "中央価格", "home.go": "地図でお店を探す", "home.places": "{n}店", "tab.map": "地図", "tab.fav": "お気に入り", "tab.report": "投稿", "tab.ai": "AIおすすめ", "ai.title": "AI メニューおすすめ", "ai.sub": "食べたいものを気軽に話してね。近くのお店から選びます。", "ai.ph": "例）1万ウォン以下の温かいスープ", "ai.send": "送信", "ai.wait": "選んでいます…", "ai.err": "今はおすすめできませんでした。少ししてからもう一度どうぞ。", "ai.nokey": "AIおすすめは準備中です！", "ai.hello": "こんにちは！何が食べたい？予算や種類、辛さ、一人かどうかを教えてね。", "ai.ex": "1万ウォン以下の温かいスープ|一人で入りやすい店|辛いものが食べたい|今開いていて安い店|コドク駅近くの麺",
       "currency.suffix": "₩"
     }
   },
@@ -2280,9 +2288,40 @@ window.BizguildMaps.kakao = {
   }
 
   /* ---------------- 첫 화면(홈) ----------------
-     상권 숫자: 서울시 상권분석서비스 지역분석, 2026년 2분기, 외식업, 명일1동+명일2동 합계.
-     분기마다 새로 나오면 MARKET 만 고치면 됨 */
-  const MARKET = { total: 565, before: 626, franchise: 160, ind: [180, 97, 68, 45, 42, 40, 93] };
+     같은 메뉴 비교: 가게마다 그 메뉴 중 제일 싼 기본형 하나씩만 뽑아 평균과 비교 (특·세트·포장·미니 등은 제외) */
+  const COMPARE = [
+    [/국밥|순대국|곰탕|해장국/, /특|정식|세트|포장|떡만두|소머리|우거지|황태|올갱이/],
+    [/돈까스|돈가스|돈카츠|등심카츠|하루카츠/, /김밥|나베|덮밥|\+|세트|미니|매운|모듬|치즈|고구마|왕/],
+    [/우동/, /세트|\+|&/],
+    [/동$|덮밥/, /우동|\+|&/],
+    [/냉면/, /\+|세트|회냉면/],
+    [/라멘$/, /모츠|곱창/]
+  ];
+  let cmpIdx = 0;
+  function compareRows(i) {
+    const [yes, no] = COMPARE[i];
+    return state.stores.filter(s => s.category === "식당").map(s => {
+      let best = null;
+      s.menu.forEach((m, k) => { if (!m.side && m.price > 0 && yes.test(m.name) && !no.test(m.name) && (!best || m.price < best.p)) best = { s, k, p: m.price }; });
+      return best;
+    }).filter(Boolean).sort((a, b) => a.p - b.p);
+  }
+  function compareHTML() {
+    const rows = compareRows(cmpIdx), avg = Math.round(rows.reduce((a, r) => a + r.p, 0) / rows.length / 100) * 100;
+    const save = avg - rows[0].p, max = rows[rows.length - 1].p;
+    return `<div class="hm-chips">${t("home.cm").split("|").map((n, i) => `<button type="button" data-cmp="${i}" class="${i === cmpIdx ? "is-on" : ""}" aria-pressed="${i === cmpIdx}">${n}</button>`).join("")}</div>
+      <div class="hm-card">
+        <b class="hm-avg">${t("home.cavg", { n: rows.length, p: won(avg) })}</b>
+        <p class="hm-save">${t("home.csave", { a: won(save), b: won(save * 8) })}</p>
+        <ul class="hm-cmp">${rows.map(r => {
+          const d = r.p - avg;
+          return `<li class="store hm-cr ${r.p === rows[0].p ? "is-best" : ""}" data-id="${r.s.id}"><div class="hm-cl"><b>${esc(storeName(r.s))}</b><strong>${won(r.p)}</strong></div>
+            <i style="width:${r.p / max * 100}%"></i>
+            <div class="hm-cl"><span>${esc(menuName(r.s, r.k))}</span><span>${d ? t(d < 0 ? "home.less" : "home.more", { p: won(Math.abs(d)) }) : t("home.same")}</span></div></li>`;
+        }).join("")}</ul>
+      </div>
+      <p class="hm-src">${t("home.csrc")}</p>`;
+  }
   const median = a => { const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
   function renderHome() {
     const food = state.stores.filter(s => s.category === "식당");
@@ -2294,8 +2333,6 @@ window.BizguildMaps.kakao = {
     const near = food.filter(s => zoneOf(s) === state.zone);
     const cnt = p => near.filter(s => s.menu.some(m => !m.side && m.price > 0 && m.price <= p)).length;
     const top = food.filter(s => meals(s).length >= 3).map(s => ({ s, m: median(meals(s)) })).sort((a, b) => a.m - b.m).slice(0, 3);
-    const pct = (a, b) => (a / b * 100).toFixed(1) + "%";
-    const names = t("home.ind").split("|"), max = Math.max(...MARKET.ind);
     const kpi = (v, k) => `<div><b>${v}</b><span>${t(k)}</span></div>`;
     $("#view-home").innerHTML = `
       <div class="hm-hero">
@@ -2304,17 +2341,13 @@ window.BizguildMaps.kakao = {
         <h1>${t("home.h1")}</h1><p>${t("home.sub")}</p>
         <div class="hm-budget">${PRICE_FILTERS.filter(Boolean).map(p => `<button type="button" data-budget="${p}"><b>${t("home.under", { p: won(p) })}</b><span>${t("home.cnt", { n: cnt(p) })}</span></button>`).join("")}</div>
       </div>
+      <h2 class="hm-sec">${t("home.cmp")}</h2>
+      <div id="hmCmp">${compareHTML()}</div>
       <h2 class="hm-sec">${t("home.price")}</h2>
       <div class="hm-card hm-kpi">${kpi(won(Math.round(median(all) / 100) * 100), "home.p1")}${kpi(Math.round(all.filter(p => p <= 10000).length / all.length * 100) + "%", "home.p2")}${kpi(t("home.places", { n: open }), "home.p3")}</div>
       <p class="hm-src">${t("home.psrc", { n: priced.length, m: all.length })}</p>
       <h2 class="hm-sec">${t("home.top")}</h2>
       <ul class="hm-top3">${top.map(x => `<li class="store hm-row" data-id="${x.s.id}"><div><b>${esc(storeName(x.s))}</b><span>${esc(term(x.s.area))} · ${esc(openStatus(x.s).text)}</span></div><strong>${won(x.m)}</strong></li>`).join("")}</ul>
-      <h2 class="hm-sec">${t("home.mkt")}</h2>
-      <div class="hm-card">
-        <div class="hm-kpi">${kpi(t("home.places", { n: MARKET.total }), "home.k1")}${kpi("-" + pct(MARKET.before - MARKET.total, MARKET.before), "home.k2")}${kpi(pct(MARKET.franchise, MARKET.total), "home.k3")}</div>
-        <div class="hm-bars">${MARKET.ind.map((n, i) => `<div class="hm-bar ${i === MARKET.ind.length - 1 ? "is-etc" : ""}"><span>${names[i]}</span><i style="width:${n / max * 100}%"></i><em>${pct(n, MARKET.total)}</em></div>`).join("")}</div>
-      </div>
-      <p class="hm-src">${t("home.src")}</p>
       <button type="button" class="btn btn--primary btn--block" data-go="map">${t("home.go")}</button>`;
   }
 
@@ -2567,6 +2600,8 @@ window.BizguildMaps.kakao = {
         openDetail(card.dataset.id);
         return;
       }
+      const cmp = e.target.closest("[data-cmp]");
+      if (cmp) { cmpIdx = Number(cmp.dataset.cmp); $("#hmCmp").innerHTML = compareHTML(); return; }
       const bud = e.target.closest("[data-budget]");
       if (bud) {
         state.maxPrice = Number(bud.dataset.budget); state.category = "식당"; state.query = ""; $("#searchInput").value = "";
