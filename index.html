@@ -665,8 +665,9 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
             <label for="rNote" data-i18n="report.note"></label>
             <textarea id="rNote" name="note" rows="3" maxlength="200" data-i18n-ph="report.notePh"></textarea>
           </div>
-          <button type="submit" class="btn btn--primary btn--block" data-i18n="report.submit"></button>
-          <p class="form-note" data-i18n="report.formNote"></p>
+          <input type="text" name="website" id="rWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          <button type="submit" class="btn btn--primary btn--block" id="rSubmit" data-i18n="report.submit"></button>
+          <p class="form-note" id="rFormNote" data-i18n="report.formNote"></p>
         </form>
 
         <section class="my-reports" id="myReports" hidden>
@@ -730,7 +731,11 @@ window.BIZGUILD_CONFIG = {
   START: { lat: 37.5478, lng: 127.1468, kakaoLevel: 4 },
 
   /* 이 확대 수준 이하에서 가게 이름표를 항상 표시 */
-  KAKAO_LABEL_LEVEL: 3
+  KAKAO_LABEL_LEVEL: 3,
+
+  /* 제보 받을 구글 시트 주소 (Apps Script 웹 앱 URL, tools/report-apps-script.gs 참고)
+     비워 두면 제보가 그 기기에만 저장됨 */
+  REPORT_URL: ""
 };
 
 </script>
@@ -785,7 +790,7 @@ window.BIZGUILD_I18N = {
       "report.menu": "대표 메뉴 · 가격", "report.menuPh": "메뉴 이름", "report.pricePh": "가격",
       "report.hours": "영업시간", "report.hoursPh": "예) 11:00-21:00, 일요일 휴무",
       "report.note": "한마디", "report.notePh": "학생 할인, 추천 메뉴 등",
-      "report.submit": "제보하기", "report.formNote": "현재는 시범 운영 중이라 제보 내용이 이 기기에만 저장돼요.",
+      "report.submit": "제보하기", "report.formNote": "현재는 시범 운영 중이라 제보 내용이 이 기기에만 저장돼요.", "report.formNoteLive": "제보는 경영학길드에 바로 전달돼요. 확인한 뒤 지도에 반영할게요.", "toast.sendFail": "제보를 보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", "err.tooFast": "방금 제보했어요. 잠시 후 다시 보내 주세요.", "report.sending": "보내는 중…",
       "report.mine": "내 제보 내역", "report.pending": "검토 대기",
       "err.name": "가게 이름을 입력해 주세요.", "err.category": "카테고리를 선택해 주세요.", "err.area": "가까운 곳을 선택해 주세요.",
       "err.address": "주소나 위치를 알려주세요.", "err.menuName": "메뉴 이름도 함께 입력해 주세요.", "err.price": "메뉴 가격을 입력해 주세요.",
@@ -822,7 +827,7 @@ window.BIZGUILD_I18N = {
       "report.menu": "Main dish · Price", "report.menuPh": "Dish name", "report.pricePh": "Price",
       "report.hours": "Hours", "report.hoursPh": "e.g. 11:00-21:00, closed Sun",
       "report.note": "Comment", "report.notePh": "Student discounts, must-try dishes…",
-      "report.submit": "Submit", "report.formNote": "During the pilot, reports are saved only on this device.",
+      "report.submit": "Submit", "report.formNote": "During the pilot, reports are saved only on this device.", "report.formNoteLive": "Reports go straight to the guild. We'll add the place after checking.", "toast.sendFail": "Couldn't send. Check your connection and try again.", "err.tooFast": "You just sent one. Please wait a moment.", "report.sending": "Sending…",
       "report.mine": "My reports", "report.pending": "In review",
       "err.name": "Please enter the place name.", "err.category": "Please choose a category.", "err.area": "Please choose a nearby area.",
       "err.address": "Please enter an address or directions.", "err.menuName": "Please add the dish name too.", "err.price": "Please enter the price.",
@@ -859,7 +864,7 @@ window.BIZGUILD_I18N = {
       "report.menu": "代表菜品 · 价格", "report.menuPh": "菜品名称", "report.pricePh": "价格",
       "report.hours": "营业时间", "report.hoursPh": "例：11:00-21:00，周日休息",
       "report.note": "备注", "report.notePh": "学生优惠、推荐菜品等",
-      "report.submit": "提交", "report.formNote": "试运营期间，报告内容仅保存在本设备上。",
+      "report.submit": "提交", "report.formNoteLive": "报告会直接发送给经营学社团，确认后添加到地图。", "toast.sendFail": "发送失败，请检查网络后重试。", "err.tooFast": "刚刚已提交，请稍后再试。", "report.sending": "发送中…", "report.formNote": "试运营期间，报告内容仅保存在本设备上。",
       "report.mine": "我的报告", "report.pending": "审核中",
       "err.name": "请输入店铺名称。", "err.category": "请选择类别。", "err.area": "请选择附近位置。",
       "err.address": "请输入地址或位置说明。", "err.menuName": "请同时输入菜品名称。", "err.price": "请输入价格。",
@@ -896,7 +901,7 @@ window.BIZGUILD_I18N = {
       "report.menu": "代表メニュー・価格", "report.menuPh": "メニュー名", "report.pricePh": "価格",
       "report.hours": "営業時間", "report.hoursPh": "例）11:00-21:00、日曜定休",
       "report.note": "ひとこと", "report.notePh": "学生割引、おすすめメニューなど",
-      "report.submit": "投稿する", "report.formNote": "試験運用中のため、投稿内容はこの端末にのみ保存されます。",
+      "report.submit": "投稿する", "report.formNoteLive": "報告はすぐにギルドに届きます。確認後、地図に反映します。", "toast.sendFail": "送信できませんでした。接続を確認してもう一度お試しください。", "err.tooFast": "さきほど送信しました。少し待ってからお試しください。", "report.sending": "送信中…", "report.formNote": "試験運用中のため、投稿内容はこの端末にのみ保存されます。",
       "report.mine": "自分の投稿", "report.pending": "確認待ち",
       "err.name": "店名を入力してください。", "err.category": "カテゴリーを選んでください。", "err.area": "近くの場所を選んでください。",
       "err.address": "住所または場所を入力してください。", "err.menuName": "メニュー名も入力してください。", "err.price": "価格を入力してください。",
@@ -2269,8 +2274,12 @@ window.BizguildMaps.kakao = {
     });
     form.addEventListener("input", e => { if (e.target.name) setErr(e.target.name === "menu" ? "price" : e.target.name, "", e.target); });
 
-    form.addEventListener("submit", e => {
+    /* 제보 받는 주소가 있으면 안내 문구를 바꿈 */
+    if (CFG.REPORT_URL) { const fn = $("#rFormNote"); fn.dataset.i18n = "report.formNoteLive"; fn.textContent = t("report.formNoteLive"); }
+    let lastSent = 0, sending = false;
+    form.addEventListener("submit", async e => {
       e.preventDefault();
+      if (sending) return;
       const name = $("#rName").value.trim();
       const address = $("#rAddress").value.trim();
       const menu = $("#rMenu").value.trim();
@@ -2285,14 +2294,30 @@ window.BizguildMaps.kakao = {
       if (menu && !price) fail("price", t("err.price"), $("#rPrice"));
       if (!ok) { first.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
 
-      const list = store.get(KEY_REPORT, []);
-      list.unshift({
+      const entry = {
         id: "R" + Date.now(),
         name, category: report.category, area: report.area, address, menu, price,
         hours: $("#rHours").value.trim(), note: $("#rNote").value.trim(),
         lang: state.lang,
         createdAt: new Date().toISOString()
-      });
+      };
+      /* 구글 시트로 보내기. 봇이 채우는 숨은 칸(website)이 차 있으면 보낸 척만 함 */
+      if (CFG.REPORT_URL && !$("#rWebsite").value) {
+        if (Date.now() - lastSent < 20000) { toast(t("err.tooFast")); return; }
+        const btn = $("#rSubmit");
+        sending = true; btn.disabled = true; btn.textContent = t("report.sending");
+        try {
+          await fetch(CFG.REPORT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(entry) });
+          lastSent = Date.now();
+        } catch (err) {
+          toast(t("toast.sendFail")); return;
+        } finally {
+          sending = false; btn.disabled = false; btn.textContent = t("report.submit");
+        }
+      }
+
+      const list = store.get(KEY_REPORT, []);
+      list.unshift(entry);
       store.set(KEY_REPORT, list);
       form.reset();
       report.category = ""; report.area = "";
