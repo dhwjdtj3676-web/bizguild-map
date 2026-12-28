@@ -417,6 +417,10 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
 .bud-link { display: block; width: 100%; height: 40px; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--primary); }
 .bud-tip { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
 .menu-list .mlog { flex: none; width: 34px; height: 34px; margin: -7px -4px -7px 6px; border-radius: 50%; background: var(--primary-weak); color: var(--primary); font-size: 20px; font-weight: 700; line-height: 1; }
+.ev-form { flex-wrap: wrap; }
+.ev-form button { flex: 1 1 100%; background: var(--primary); }
+.ev-ok { font-size: 17px; font-weight: 800; }
+.ev-pv { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); word-break: keep-all; }
 .fix-open { height: 40px; margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--primary); }
 .fix-form[hidden] { display: none; }
 .fix-form { flex-wrap: wrap; }
@@ -869,6 +873,9 @@ window.BIZGUILD_CONFIG = {
   /* 이 확대 수준 이하에서 가게 이름표를 항상 표시 */
   KAKAO_LABEL_LEVEL: 3,
 
+  /* 간식 이벤트: 끝나면 false 로 바꾸면 홈 칸과 첫 안내에서 사라짐 */
+  EVENT: true,
+
   /* 제보 받을 구글 시트 주소 (Apps Script 웹 앱 URL, tools/report-apps-script.gs 참고)
      비워 두면 제보가 그 기기에만 저장됨 */
   REPORT_URL: "https://script.google.com/macros/s/AKfycbx1BXEZow65BmfQDHLphkw2bxwIwSHfezuv4oTsMH2NkSWhWihX8z6b3bWzslSpEqZeeg/exec"
@@ -916,7 +923,7 @@ window.BIZGUILD_I18N = {
       "detail.back": "목록으로", "detail.saved": "저장됨", "detail.fav": "즐겨찾기", "detail.copy": "주소 복사",
       "detail.repMenu": "대표 메뉴 {p}", "detail.menuCount": "메뉴 {n}개", "detail.closed": "휴무: {d}",
       "detail.menu": "메뉴", "detail.priceNote": "가격은 변동될 수 있어요", "detail.repBadge": "대표", "detail.side": "추가", "detail.noMenu": "메뉴·가격은 매장에서 확인해 주세요",
-      "hs.open": "홈 화면에 앱처럼 추가하기", "hs.h": "홈 화면에 추가하기", "hs.sub": "추가해 두면 앱처럼 아이콘을 눌러 바로 열 수 있어요.", "hs.ios": "아이폰·아이패드", "hs.and": "갤럭시·안드로이드", "hs.safari": "사파리", "hs.samsung": "삼성 인터넷", "hs.chrome": "크롬", "hs.s1": "공유 버튼 {i}을 눌러요. 아이패드는 오른쪽 위에 있어요. 안 보이면 ··· 버튼 안에 있어요.", "hs.s2": "아래에 있는 <b>더 보기</b>를 누르고, 더 내려서 <b>홈 화면에 추가</b>를 눌러요.", "hs.s3": "<b>웹 앱으로 열기</b>가 보이면 켜 두고 <b>추가</b>를 눌러요.", "hs.m1": "주소창 오른쪽에 있는 {i} 버튼을 눌러요.", "hs.m2": "<b>설치</b>나 <b>추가</b>를 눌러요.", "hs.m3": "버튼이 안 보이면 오른쪽 아래 <b>⋮</b>에서 <b>현재 페이지 추가</b>, <b>홈 화면</b>을 차례로 눌러요.", "hs.c1": "오른쪽 위 메뉴 {i}를 눌러요.", "hs.c2": "<b>홈 화면에 추가</b>를 눌러요.", "hs.c3": "<b>설치</b>나 <b>추가</b>를 눌러요.", "hs.one": "바로 추가하기", "hs.or": "버튼이 안 되면 이렇게 해요", "hs.app": "카카오톡이나 인스타그램 안에서 열었다면, 먼저 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.", "hs.appNow": "지금은 다른 앱 안에서 열려 있어요. 메뉴에서 <b>다른 브라우저로 열기</b>를 누른 다음 따라 해 주세요.", "hs.ver": "버전에 따라 메뉴 이름이 조금 다를 수 있어요.", "fix.chain": "가격은 2026년 본사 발표와 공개된 자료 기준이에요. 지점마다 다를 수 있어요.", "fix.d0": "2026년 12월에", "fix.d1": "2024년 메뉴판을 보고", "fix.open": "가격이 달라요", "fix.menu": "어떤 메뉴예요?", "fix.price": "지금 가격", "fix.send": "알려 주기", "fix.need": "지금 가격을 숫자로 적어 주세요", "fix.done": "고마워요! 확인하고 고칠게요", "in.t1": "예산부터 골라요", "in.d1": "5천 원, 1만 원, 1만 5천 원 중에 고르면 그 돈으로 먹을 수 있는 식당만 보여 줘요.", "in.t2": "지도에서 가게를 눌러요", "in.d2": "메뉴와 가격, 영업시간, 사진을 볼 수 있어요. 두 손가락으로 돌리면 지도도 돌아가요.", "in.t3": "먹은 건 + 로 적어요", "in.d3": "메뉴 옆 + 를 누르면 이번 주 밥값에 적히고, 얼마 남았는지 바로 알려 줘요.", "in.next": "다음", "in.start": "시작하기", "in.skip": "건너뛰기", "ab.h": "이 앱 소개", "ab.t1": "왜 만들었나요?", "ab.d1": "용돈은 정해져 있는데 어디서 얼마에 먹을 수 있는지 알기 어려웠어요. 그래서 성덕고 학생이 예산에 맞는 가게를 쉽게 고를 수 있게 만들었어요.", "ab.t2": "어떻게 조사했나요?", "ab.d2": "성덕고, 명일역, 굽은다리역, 고덕역 주변 식당 {n}곳의 메뉴 {m}개와 가격, 영업시간을 모았어요. 가격이 바뀌면 학생들의 제보를 받아 고쳐요.", "ab.t3": "어떤 경영학이 들어 있나요?", "ab.d3": "같은 메뉴의 가격을 비교해 가게마다 다른 가격 전략을 보고, 예산을 나눠 쓰며 합리적인 소비를 연습해요. 제보는 고객의 의견을 듣고 서비스를 고치는 과정이에요.", "ab.t4": "만든 사람", "ab.d4": "성덕고등학교 2학년 경영학길드<br>길드장 오정서<br>부원 허창회, 김유진", "ab.again": "사용법 다시 보기", "ab.close": "닫기", "detail.dataNote": "가격·메뉴는 {d} 경영학길드가 조사했어요. 실제와 다를 수 있어요.",
+      "hs.open": "홈 화면에 앱처럼 추가하기", "hs.h": "홈 화면에 추가하기", "hs.sub": "추가해 두면 앱처럼 아이콘을 눌러 바로 열 수 있어요.", "hs.ios": "아이폰·아이패드", "hs.and": "갤럭시·안드로이드", "hs.safari": "사파리", "hs.samsung": "삼성 인터넷", "hs.chrome": "크롬", "hs.s1": "공유 버튼 {i}을 눌러요. 아이패드는 오른쪽 위에 있어요. 안 보이면 ··· 버튼 안에 있어요.", "hs.s2": "아래에 있는 <b>더 보기</b>를 누르고, 더 내려서 <b>홈 화면에 추가</b>를 눌러요.", "hs.s3": "<b>웹 앱으로 열기</b>가 보이면 켜 두고 <b>추가</b>를 눌러요.", "hs.m1": "주소창 오른쪽에 있는 {i} 버튼을 눌러요.", "hs.m2": "<b>설치</b>나 <b>추가</b>를 눌러요.", "hs.m3": "버튼이 안 보이면 오른쪽 아래 <b>⋮</b>에서 <b>현재 페이지 추가</b>, <b>홈 화면</b>을 차례로 눌러요.", "hs.c1": "오른쪽 위 메뉴 {i}를 눌러요.", "hs.c2": "<b>홈 화면에 추가</b>를 눌러요.", "hs.c3": "<b>설치</b>나 <b>추가</b>를 눌러요.", "hs.one": "바로 추가하기", "hs.or": "버튼이 안 되면 이렇게 해요", "hs.app": "카카오톡이나 인스타그램 안에서 열었다면, 먼저 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.", "hs.appNow": "지금은 다른 앱 안에서 열려 있어요. 메뉴에서 <b>다른 브라우저로 열기</b>를 누른 다음 따라 해 주세요.", "hs.ver": "버전에 따라 메뉴 이름이 조금 다를 수 있어요.", "ev.h": "참여하고 간식 받기", "ev.d": "앱을 써 보고 학번과 이름을 남겨 주세요. 경영학길드가 확인하고 간식을 전해 줄게요.", "ev.id": "학번 5자리", "ev.nm": "이름", "ev.go": "참여하기", "ev.pv": "학번과 이름은 간식을 전해 줄 때만 쓰고, 이벤트가 끝나면 지워요.", "ev.bad1": "학번 5자리를 숫자로 적어 주세요", "ev.bad2": "이름을 적어 주세요", "ev.fail": "보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", "ev.ok": "참여했어요!", "ev.okd": "확인하고 간식을 전해 줄게요.", "ev.now": "참여하러 가기", "fix.chain": "가격은 2026년 본사 발표와 공개된 자료 기준이에요. 지점마다 다를 수 있어요.", "fix.d0": "2026년 12월에", "fix.d1": "2024년 메뉴판을 보고", "fix.open": "가격이 달라요", "fix.menu": "어떤 메뉴예요?", "fix.price": "지금 가격", "fix.send": "알려 주기", "fix.need": "지금 가격을 숫자로 적어 주세요", "fix.done": "고마워요! 확인하고 고칠게요", "in.t1": "예산부터 골라요", "in.d1": "5천 원, 1만 원, 1만 5천 원 중에 고르면 그 돈으로 먹을 수 있는 식당만 보여 줘요.", "in.t2": "지도에서 가게를 눌러요", "in.d2": "메뉴와 가격, 영업시간, 사진을 볼 수 있어요. 두 손가락으로 돌리면 지도도 돌아가요.", "in.t3": "먹은 건 + 로 적어요", "in.d3": "메뉴 옆 + 를 누르면 이번 주 밥값에 적히고, 얼마 남았는지 바로 알려 줘요.", "in.next": "다음", "in.start": "시작하기", "in.skip": "건너뛰기", "ab.h": "이 앱 소개", "ab.t1": "왜 만들었나요?", "ab.d1": "용돈은 정해져 있는데 어디서 얼마에 먹을 수 있는지 알기 어려웠어요. 그래서 성덕고 학생이 예산에 맞는 가게를 쉽게 고를 수 있게 만들었어요.", "ab.t2": "어떻게 조사했나요?", "ab.d2": "성덕고, 명일역, 굽은다리역, 고덕역 주변 식당 {n}곳의 메뉴 {m}개와 가격, 영업시간을 모았어요. 가격이 바뀌면 학생들의 제보를 받아 고쳐요.", "ab.t3": "어떤 경영학이 들어 있나요?", "ab.d3": "같은 메뉴의 가격을 비교해 가게마다 다른 가격 전략을 보고, 예산을 나눠 쓰며 합리적인 소비를 연습해요. 제보는 고객의 의견을 듣고 서비스를 고치는 과정이에요.", "ab.t4": "만든 사람", "ab.d4": "성덕고등학교 2학년 경영학길드<br>길드장 오정서<br>부원 허창회, 김유진", "ab.again": "사용법 다시 보기", "ab.close": "닫기", "detail.dataNote": "가격·메뉴는 {d} 경영학길드가 조사했어요. 실제와 다를 수 있어요.",
       "fav.title": "즐겨찾기", "fav.sub": "저장한 가게 {n}곳",
       "fav.emptyTitle": "아직 즐겨찾기한 가게가 없어요", "fav.emptyDesc": "가게 정보에서 ☆를 눌러 저장하세요.", "fav.find": "지도에서 찾기",
       "report.title": "새 가게 제보", "report.sub": "지도에 없는 가게를 알려주세요. 확인 후 반영돼요.",
@@ -953,7 +960,7 @@ window.BIZGUILD_I18N = {
       "detail.back": "Back to list", "detail.saved": "Saved", "detail.fav": "Favorite", "detail.copy": "Copy address",
       "detail.repMenu": "Main dish {p}", "detail.menuCount": "{n} items", "detail.closed": "Closed: {d}",
       "detail.menu": "Menu", "detail.priceNote": "Prices may change", "detail.repBadge": "Main", "detail.side": "Add-on", "detail.noMenu": "Check menu and prices at the store",
-      "hs.open": "Add to Home Screen", "hs.h": "Add to Home Screen", "hs.sub": "Open it from an icon, just like an app.", "hs.ios": "iPhone · iPad", "hs.and": "Galaxy · Android", "hs.safari": "Safari", "hs.samsung": "Samsung Internet", "hs.chrome": "Chrome", "hs.s1": "Tap Share {i}. On iPad it's at the top right. If you can't see it, look inside the ··· button.", "hs.s2": "Tap <b>More</b> at the bottom, then scroll down and tap <b>Add to Home Screen</b>.", "hs.s3": "If you see <b>Open as Web App</b>, keep it on, then tap <b>Add</b>.", "hs.m1": "Tap {i} on the right of the address bar.", "hs.m2": "Tap <b>Install</b> or <b>Add</b>.", "hs.m3": "No button? Tap <b>⋮</b> at the bottom right, then <b>Add page to</b> and <b>Home screen</b>.", "hs.c1": "Tap the menu {i} at the top right.", "hs.c2": "Tap <b>Add to Home screen</b>.", "hs.c3": "Tap <b>Install</b> or <b>Add</b>.", "hs.one": "Add now", "hs.or": "If the button doesn't work", "hs.app": "Opened inside KakaoTalk or Instagram? First choose <b>Open in browser</b> from the menu.", "hs.appNow": "This is open inside another app. Choose <b>Open in browser</b> from the menu first.", "hs.ver": "Menu names can differ slightly by version.", "fix.chain": "Prices follow 2026 company announcements and public listings. They may differ by branch.", "fix.d0": "Dec 2026", "fix.d1": "2024 menu board", "fix.open": "Price is different", "fix.menu": "Which item?", "fix.price": "Current price", "fix.send": "Send", "fix.need": "Enter the current price in numbers", "fix.done": "Thanks! We'll check and fix it", "in.t1": "Pick your budget", "in.d1": "Choose ₩5,000, ₩10,000 or ₩15,000 to see only places you can afford.", "in.t2": "Tap a place on the map", "in.d2": "See its menu, prices, hours and photo. Twist with two fingers to rotate the map.", "in.t3": "Log meals with +", "in.d3": "Tap + next to a menu item to add it to this week's budget and see what's left.", "in.next": "Next", "in.start": "Start", "in.skip": "Skip", "ab.h": "About this app", "ab.t1": "Why we made it", "ab.d1": "Pocket money is limited, and it was hard to know where we could eat for how much. This helps Seongdeok students choose within budget.", "ab.t2": "How we surveyed", "ab.d2": "We collected {m} menu prices and hours from {n} restaurants around school and Myeongil, Gubeundari and Godeok stations. Student reports keep prices current.", "ab.t3": "The business side", "ab.d3": "Comparing one dish across places shows different pricing strategies. The weekly budget is practice in smart spending, and reports are customer feedback.", "ab.t4": "Made by", "ab.d4": "Seongdeok High School Business Guild, 2nd year<br>Leader: 오정서<br>Members: 허창회, 김유진", "ab.again": "Show the guide again", "ab.close": "Close", "detail.dataNote": "Prices surveyed by the Business Guild ({d}). They may have changed.",
+      "hs.open": "Add to Home Screen", "hs.h": "Add to Home Screen", "hs.sub": "Open it from an icon, just like an app.", "hs.ios": "iPhone · iPad", "hs.and": "Galaxy · Android", "hs.safari": "Safari", "hs.samsung": "Samsung Internet", "hs.chrome": "Chrome", "hs.s1": "Tap Share {i}. On iPad it's at the top right. If you can't see it, look inside the ··· button.", "hs.s2": "Tap <b>More</b> at the bottom, then scroll down and tap <b>Add to Home Screen</b>.", "hs.s3": "If you see <b>Open as Web App</b>, keep it on, then tap <b>Add</b>.", "hs.m1": "Tap {i} on the right of the address bar.", "hs.m2": "Tap <b>Install</b> or <b>Add</b>.", "hs.m3": "No button? Tap <b>⋮</b> at the bottom right, then <b>Add page to</b> and <b>Home screen</b>.", "hs.c1": "Tap the menu {i} at the top right.", "hs.c2": "Tap <b>Add to Home screen</b>.", "hs.c3": "Tap <b>Install</b> or <b>Add</b>.", "hs.one": "Add now", "hs.or": "If the button doesn't work", "hs.app": "Opened inside KakaoTalk or Instagram? First choose <b>Open in browser</b> from the menu.", "hs.appNow": "This is open inside another app. Choose <b>Open in browser</b> from the menu first.", "hs.ver": "Menu names can differ slightly by version.", "ev.h": "Join in, get a snack", "ev.d": "Try the app, then leave your student number and name. The Business Guild will check and bring you a snack.", "ev.id": "Student no. (5 digits)", "ev.nm": "Name", "ev.go": "Join", "ev.pv": "Used only to deliver snacks, and deleted when the event ends.", "ev.bad1": "Enter your 5-digit student number", "ev.bad2": "Enter your name", "ev.fail": "Couldn't send. Check your connection and try again.", "ev.ok": "You're in!", "ev.okd": "We'll check and bring you a snack.", "ev.now": "Join now", "fix.chain": "Prices follow 2026 company announcements and public listings. They may differ by branch.", "fix.d0": "Dec 2026", "fix.d1": "2024 menu board", "fix.open": "Price is different", "fix.menu": "Which item?", "fix.price": "Current price", "fix.send": "Send", "fix.need": "Enter the current price in numbers", "fix.done": "Thanks! We'll check and fix it", "in.t1": "Pick your budget", "in.d1": "Choose ₩5,000, ₩10,000 or ₩15,000 to see only places you can afford.", "in.t2": "Tap a place on the map", "in.d2": "See its menu, prices, hours and photo. Twist with two fingers to rotate the map.", "in.t3": "Log meals with +", "in.d3": "Tap + next to a menu item to add it to this week's budget and see what's left.", "in.next": "Next", "in.start": "Start", "in.skip": "Skip", "ab.h": "About this app", "ab.t1": "Why we made it", "ab.d1": "Pocket money is limited, and it was hard to know where we could eat for how much. This helps Seongdeok students choose within budget.", "ab.t2": "How we surveyed", "ab.d2": "We collected {m} menu prices and hours from {n} restaurants around school and Myeongil, Gubeundari and Godeok stations. Student reports keep prices current.", "ab.t3": "The business side", "ab.d3": "Comparing one dish across places shows different pricing strategies. The weekly budget is practice in smart spending, and reports are customer feedback.", "ab.t4": "Made by", "ab.d4": "Seongdeok High School Business Guild, 2nd year<br>Leader: 오정서<br>Members: 허창회, 김유진", "ab.again": "Show the guide again", "ab.close": "Close", "detail.dataNote": "Prices surveyed by the Business Guild ({d}). They may have changed.",
       "fav.title": "Favorites", "fav.sub": "{n} saved",
       "fav.emptyTitle": "No favorites yet", "fav.emptyDesc": "Tap ☆ on a place to save it.", "fav.find": "Find on map",
       "report.title": "Report a new place", "report.sub": "Tell us about a place missing from the map. We'll add it after review.",
@@ -990,7 +997,7 @@ window.BIZGUILD_I18N = {
       "detail.back": "返回列表", "detail.saved": "已收藏", "detail.fav": "收藏", "detail.copy": "复制地址",
       "detail.repMenu": "代表菜品 {p}", "detail.menuCount": "共 {n} 项", "detail.closed": "休息日：{d}",
       "detail.menu": "菜单", "detail.priceNote": "价格可能变动", "detail.repBadge": "代表", "detail.side": "加点", "detail.noMenu": "菜单和价格请在店内确认",
-      "hs.open": "添加到主屏幕", "hs.h": "添加到主屏幕", "hs.sub": "添加后可像应用一样点图标打开。", "hs.ios": "iPhone · iPad", "hs.and": "Galaxy · 安卓", "hs.safari": "Safari", "hs.samsung": "三星浏览器", "hs.chrome": "Chrome", "hs.s1": "点击分享按钮 {i}。iPad 在右上角。找不到时请看 ··· 按钮里面。", "hs.s2": "点击下方的<b>更多</b>，再向下滑动，点击<b>添加到主屏幕</b>。", "hs.s3": "如有<b>作为网页 App 打开</b>请保持开启，再点<b>添加</b>。", "hs.m1": "点击地址栏右侧的 {i} 按钮。", "hs.m2": "点击<b>安装</b>或<b>添加</b>。", "hs.m3": "找不到按钮时，点右下角 <b>⋮</b>，依次选择<b>添加网页至</b>、<b>主屏幕</b>。", "hs.c1": "点击右上角菜单 {i}。", "hs.c2": "点击<b>添加到主屏幕</b>。", "hs.c3": "点击<b>安装</b>或<b>添加</b>。", "hs.one": "立即添加", "hs.or": "如果按钮无效", "hs.app": "如果在 KakaoTalk 或 Instagram 内打开，请先在菜单中选择<b>用其他浏览器打开</b>。", "hs.appNow": "当前在其他应用内打开。请先在菜单中选择<b>用其他浏览器打开</b>。", "hs.ver": "不同版本的菜单名称可能略有不同。", "fix.chain": "价格以2026年总部公布和公开资料为准，各店可能不同。", "fix.d0": "2026年12月", "fix.d1": "2024年菜单", "fix.open": "价格不对", "fix.menu": "哪个菜？", "fix.price": "现在的价格", "fix.send": "发送", "fix.need": "请用数字填写现在的价格", "fix.done": "谢谢！确认后会修改", "in.t1": "先选预算", "in.d1": "选择预算后，只显示吃得起的餐厅。", "in.t2": "点击地图上的店", "in.d2": "可查看菜单、价格、营业时间和照片。双指可旋转地图。", "in.t3": "用 + 记录", "in.d3": "点菜单旁的 + 记入本周餐费，马上知道还剩多少。", "in.next": "下一步", "in.start": "开始", "in.skip": "跳过", "ab.h": "关于本应用", "ab.t1": "为什么制作？", "ab.d1": "零花钱有限，却很难知道哪里多少钱能吃饭，所以我们做了这个应用。", "ab.t2": "如何调查？", "ab.d2": "收集了学校和附近车站周边{n}家餐厅的{m}个菜单价格和营业时间，并根据学生报告更新。", "ab.t3": "有哪些经营学？", "ab.d3": "比较同样菜品的定价策略，用预算练习合理消费，通过报告听取顾客意见。", "ab.t4": "制作", "ab.d4": "圣德高中二年级经营学社团<br>会长 오정서<br>成员 허창회, 김유진", "ab.again": "再看使用方法", "ab.close": "关闭", "detail.dataNote": "价格由经营学社团调查（{d}），可能有变动。",
+      "hs.open": "添加到主屏幕", "hs.h": "添加到主屏幕", "hs.sub": "添加后可像应用一样点图标打开。", "hs.ios": "iPhone · iPad", "hs.and": "Galaxy · 安卓", "hs.safari": "Safari", "hs.samsung": "三星浏览器", "hs.chrome": "Chrome", "hs.s1": "点击分享按钮 {i}。iPad 在右上角。找不到时请看 ··· 按钮里面。", "hs.s2": "点击下方的<b>更多</b>，再向下滑动，点击<b>添加到主屏幕</b>。", "hs.s3": "如有<b>作为网页 App 打开</b>请保持开启，再点<b>添加</b>。", "hs.m1": "点击地址栏右侧的 {i} 按钮。", "hs.m2": "点击<b>安装</b>或<b>添加</b>。", "hs.m3": "找不到按钮时，点右下角 <b>⋮</b>，依次选择<b>添加网页至</b>、<b>主屏幕</b>。", "hs.c1": "点击右上角菜单 {i}。", "hs.c2": "点击<b>添加到主屏幕</b>。", "hs.c3": "点击<b>安装</b>或<b>添加</b>。", "hs.one": "立即添加", "hs.or": "如果按钮无效", "hs.app": "如果在 KakaoTalk 或 Instagram 内打开，请先在菜单中选择<b>用其他浏览器打开</b>。", "hs.appNow": "当前在其他应用内打开。请先在菜单中选择<b>用其他浏览器打开</b>。", "hs.ver": "不同版本的菜单名称可能略有不同。", "ev.h": "参与活动领零食", "ev.d": "试用后留下学号和姓名，经营学社团确认后会送上零食。", "ev.id": "5位学号", "ev.nm": "姓名", "ev.go": "参与", "ev.pv": "学号和姓名仅用于发放零食，活动结束后删除。", "ev.bad1": "请输入5位数字学号", "ev.bad2": "请输入姓名", "ev.fail": "发送失败，请检查网络后重试。", "ev.ok": "参与成功！", "ev.okd": "确认后会送上零食。", "ev.now": "去参与", "fix.chain": "价格以2026年总部公布和公开资料为准，各店可能不同。", "fix.d0": "2026年12月", "fix.d1": "2024年菜单", "fix.open": "价格不对", "fix.menu": "哪个菜？", "fix.price": "现在的价格", "fix.send": "发送", "fix.need": "请用数字填写现在的价格", "fix.done": "谢谢！确认后会修改", "in.t1": "先选预算", "in.d1": "选择预算后，只显示吃得起的餐厅。", "in.t2": "点击地图上的店", "in.d2": "可查看菜单、价格、营业时间和照片。双指可旋转地图。", "in.t3": "用 + 记录", "in.d3": "点菜单旁的 + 记入本周餐费，马上知道还剩多少。", "in.next": "下一步", "in.start": "开始", "in.skip": "跳过", "ab.h": "关于本应用", "ab.t1": "为什么制作？", "ab.d1": "零花钱有限，却很难知道哪里多少钱能吃饭，所以我们做了这个应用。", "ab.t2": "如何调查？", "ab.d2": "收集了学校和附近车站周边{n}家餐厅的{m}个菜单价格和营业时间，并根据学生报告更新。", "ab.t3": "有哪些经营学？", "ab.d3": "比较同样菜品的定价策略，用预算练习合理消费，通过报告听取顾客意见。", "ab.t4": "制作", "ab.d4": "圣德高中二年级经营学社团<br>会长 오정서<br>成员 허창회, 김유진", "ab.again": "再看使用方法", "ab.close": "关闭", "detail.dataNote": "价格由经营学社团调查（{d}），可能有变动。",
       "fav.title": "收藏", "fav.sub": "已收藏 {n} 家",
       "fav.emptyTitle": "还没有收藏的店铺", "fav.emptyDesc": "在店铺详情中点击 ☆ 即可收藏。", "fav.find": "在地图上查找",
       "report.title": "报告新店铺", "report.sub": "告诉我们地图上没有的店铺，审核后会添加。",
@@ -1027,7 +1034,7 @@ window.BIZGUILD_I18N = {
       "detail.back": "一覧に戻る", "detail.saved": "保存済み", "detail.fav": "お気に入り", "detail.copy": "住所をコピー",
       "detail.repMenu": "代表メニュー {p}", "detail.menuCount": "メニュー {n}件", "detail.closed": "定休日：{d}",
       "detail.menu": "メニュー", "detail.priceNote": "価格は変わる場合があります", "detail.repBadge": "代表", "detail.side": "追加", "detail.noMenu": "メニューと価格は店舗でご確認ください",
-      "hs.open": "ホーム画面に追加", "hs.h": "ホーム画面に追加", "hs.sub": "アプリのようにアイコンからすぐ開けます。", "hs.ios": "iPhone・iPad", "hs.and": "Galaxy・Android", "hs.safari": "Safari", "hs.samsung": "Samsung Internet", "hs.chrome": "Chrome", "hs.s1": "共有ボタン {i} を押します。iPadは右上にあります。見えないときは ··· ボタンの中です。", "hs.s2": "下の<b>もっと見る</b>を押し、さらに下にある<b>ホーム画面に追加</b>を押します。", "hs.s3": "<b>Webアプリとして開く</b>があればオンのまま、<b>追加</b>を押します。", "hs.m1": "アドレスバー右の {i} ボタンを押します。", "hs.m2": "<b>インストール</b>か<b>追加</b>を押します。", "hs.m3": "ボタンがないときは右下の <b>⋮</b> から<b>ページを追加</b>、<b>ホーム画面</b>の順に押します。", "hs.c1": "右上のメニュー {i} を押します。", "hs.c2": "<b>ホーム画面に追加</b>を押します。", "hs.c3": "<b>インストール</b>か<b>追加</b>を押します。", "hs.one": "今すぐ追加", "hs.or": "ボタンが使えないとき", "hs.app": "カカオトークやInstagramの中で開いた場合は、先にメニューから<b>ほかのブラウザで開く</b>を選んでください。", "hs.appNow": "別のアプリの中で開いています。先にメニューから<b>ほかのブラウザで開く</b>を選んでください。", "hs.ver": "バージョンによりメニュー名が少し違う場合があります。", "fix.chain": "価格は2026年の本社発表と公開情報が基準です。店舗により異なる場合があります。", "fix.d0": "2026年12月", "fix.d1": "2024年のメニュー表", "fix.open": "価格が違います", "fix.menu": "どのメニュー？", "fix.price": "今の価格", "fix.send": "送る", "fix.need": "今の価格を数字で入力してください", "fix.done": "ありがとう！確認して直します", "in.t1": "まず予算を選ぶ", "in.d1": "予算を選ぶと、食べられるお店だけが表示されます。", "in.t2": "地図のお店を押す", "in.d2": "メニュー、価格、営業時間、写真が見られます。2本指で地図を回せます。", "in.t3": "+ で記録", "in.d3": "メニュー横の + で今週のごはん代に記録し、残りがすぐわかります。", "in.next": "次へ", "in.start": "はじめる", "in.skip": "スキップ", "ab.h": "このアプリについて", "ab.t1": "なぜ作ったの？", "ab.d1": "おこづかいは限られているのに、どこでいくらで食べられるか分かりにくかったので作りました。", "ab.t2": "どう調べたの？", "ab.d2": "学校と近くの駅周辺の食堂{n}店、メニュー{m}個の価格と営業時間を集めました。学生の投稿で更新します。", "ab.t3": "どんな経営学？", "ab.d3": "同じメニューの価格戦略を比べ、予算で合理的な消費を練習し、投稿で顧客の声を聞きます。", "ab.t4": "作った人", "ab.d4": "ソンドク高校2年 経営学ギルド<br>ギルド長 오정서<br>メンバー 허창회, 김유진", "ab.again": "使い方をもう一度見る", "ab.close": "閉じる", "detail.dataNote": "価格は経営学ギルドが調べました（{d}）。変わっている場合があります。",
+      "hs.open": "ホーム画面に追加", "hs.h": "ホーム画面に追加", "hs.sub": "アプリのようにアイコンからすぐ開けます。", "hs.ios": "iPhone・iPad", "hs.and": "Galaxy・Android", "hs.safari": "Safari", "hs.samsung": "Samsung Internet", "hs.chrome": "Chrome", "hs.s1": "共有ボタン {i} を押します。iPadは右上にあります。見えないときは ··· ボタンの中です。", "hs.s2": "下の<b>もっと見る</b>を押し、さらに下にある<b>ホーム画面に追加</b>を押します。", "hs.s3": "<b>Webアプリとして開く</b>があればオンのまま、<b>追加</b>を押します。", "hs.m1": "アドレスバー右の {i} ボタンを押します。", "hs.m2": "<b>インストール</b>か<b>追加</b>を押します。", "hs.m3": "ボタンがないときは右下の <b>⋮</b> から<b>ページを追加</b>、<b>ホーム画面</b>の順に押します。", "hs.c1": "右上のメニュー {i} を押します。", "hs.c2": "<b>ホーム画面に追加</b>を押します。", "hs.c3": "<b>インストール</b>か<b>追加</b>を押します。", "hs.one": "今すぐ追加", "hs.or": "ボタンが使えないとき", "hs.app": "カカオトークやInstagramの中で開いた場合は、先にメニューから<b>ほかのブラウザで開く</b>を選んでください。", "hs.appNow": "別のアプリの中で開いています。先にメニューから<b>ほかのブラウザで開く</b>を選んでください。", "hs.ver": "バージョンによりメニュー名が少し違う場合があります。", "ev.h": "参加してお菓子をもらおう", "ev.d": "アプリを使ってみて、学籍番号と名前を残してください。経営学ギルドが確認してお菓子を届けます。", "ev.id": "学籍番号（5桁）", "ev.nm": "名前", "ev.go": "参加する", "ev.pv": "お菓子を届けるためだけに使い、イベント終了後に削除します。", "ev.bad1": "学籍番号を5桁の数字で入力してください", "ev.bad2": "名前を入力してください", "ev.fail": "送信できませんでした。接続を確認してもう一度お試しください。", "ev.ok": "参加しました！", "ev.okd": "確認してお菓子を届けます。", "ev.now": "参加しに行く", "fix.chain": "価格は2026年の本社発表と公開情報が基準です。店舗により異なる場合があります。", "fix.d0": "2026年12月", "fix.d1": "2024年のメニュー表", "fix.open": "価格が違います", "fix.menu": "どのメニュー？", "fix.price": "今の価格", "fix.send": "送る", "fix.need": "今の価格を数字で入力してください", "fix.done": "ありがとう！確認して直します", "in.t1": "まず予算を選ぶ", "in.d1": "予算を選ぶと、食べられるお店だけが表示されます。", "in.t2": "地図のお店を押す", "in.d2": "メニュー、価格、営業時間、写真が見られます。2本指で地図を回せます。", "in.t3": "+ で記録", "in.d3": "メニュー横の + で今週のごはん代に記録し、残りがすぐわかります。", "in.next": "次へ", "in.start": "はじめる", "in.skip": "スキップ", "ab.h": "このアプリについて", "ab.t1": "なぜ作ったの？", "ab.d1": "おこづかいは限られているのに、どこでいくらで食べられるか分かりにくかったので作りました。", "ab.t2": "どう調べたの？", "ab.d2": "学校と近くの駅周辺の食堂{n}店、メニュー{m}個の価格と営業時間を集めました。学生の投稿で更新します。", "ab.t3": "どんな経営学？", "ab.d3": "同じメニューの価格戦略を比べ、予算で合理的な消費を練習し、投稿で顧客の声を聞きます。", "ab.t4": "作った人", "ab.d4": "ソンドク高校2年 経営学ギルド<br>ギルド長 오정서<br>メンバー 허창회, 김유진", "ab.again": "使い方をもう一度見る", "ab.close": "閉じる", "detail.dataNote": "価格は経営学ギルドが調べました（{d}）。変わっている場合があります。",
       "fav.title": "お気に入り", "fav.sub": "保存したお店 {n}件",
       "fav.emptyTitle": "お気に入りはまだありません", "fav.emptyDesc": "お店の詳細で ☆ をタップして保存できます。", "fav.find": "地図で探す",
       "report.title": "新しいお店を投稿", "report.sub": "地図にないお店を教えてください。確認後に反映します。",
@@ -2386,7 +2393,8 @@ window.BizguildMaps.kakao = {
   const INTRO_ART = [
     '<rect x="2" y="26" width="42" height="58" rx="9" fill="#fff"/><rect x="54" y="16" width="42" height="78" rx="9" fill="#2457F5"/><rect x="106" y="26" width="42" height="58" rx="9" fill="#fff"/><g font-size="13" font-weight="800" text-anchor="middle"><text x="23" y="60" fill="#474D57">5천</text><text x="75" y="60" fill="#fff">1만</text><text x="127" y="60" fill="#474D57">1.5만</text></g>',
     '<rect x="5" y="8" width="140" height="94" rx="12" fill="#fff"/><path d="M5 66h140M58 8v94M104 8v94" stroke="#DDE3EE" stroke-width="7"/><path d="M75 24c-14 0-25 10-25 25 0 17 25 36 25 36s25-19 25-36c0-15-11-25-25-25Z" fill="#F2683C"/><circle cx="75" cy="48" r="9" fill="#fff"/>',
-    '<rect x="5" y="14" width="140" height="38" rx="10" fill="#fff"/><rect x="18" y="29" width="58" height="8" rx="4" fill="#C9CDD4"/><circle cx="124" cy="33" r="13" fill="#2457F5"/><path d="M124 27v12M118 33h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="5" y="72" width="140" height="14" rx="7" fill="#fff"/><rect x="5" y="72" width="62" height="14" rx="7" fill="#2457F5"/>'
+    '<rect x="5" y="14" width="140" height="38" rx="10" fill="#fff"/><rect x="18" y="29" width="58" height="8" rx="4" fill="#C9CDD4"/><circle cx="124" cy="33" r="13" fill="#2457F5"/><path d="M124 27v12M118 33h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="5" y="72" width="140" height="14" rx="7" fill="#fff"/><rect x="5" y="72" width="62" height="14" rx="7" fill="#2457F5"/>',
+    '<rect x="33" y="48" width="84" height="50" rx="8" fill="#fff"/><rect x="26" y="34" width="98" height="20" rx="7" fill="#2457F5"/><path d="M69 34h12v64H69z" fill="#F2683C"/><path d="M75 33c-6-17-26-19-26-8 0 7 14 9 26 8Zm0 0c6-17 26-19 26-8 0 7-14 9-26 8Z" fill="none" stroke="#F2683C" stroke-width="5" stroke-linejoin="round"/>'
   ];
   /* ---------------- 홈 화면에 추가 안내 ---------------- */
   const UA = navigator.userAgent;
@@ -2415,6 +2423,7 @@ window.BizguildMaps.kakao = {
       <p class="hs-ver">${IN_APP ? "" : t("hs.app") + "<br>"}${t("hs.ver")}</p>
       <button type="button" class="btn ${installEvt && hsTab === "and" ? "" : "btn--primary"} btn--block" data-info="close">${t("ab.close")}</button>`;
   }
+  if (!CFG.EVENT) INTRO_ART.pop();   /* 마지막 장이 이벤트 안내 */
   function showInfo(kind) {
     const box = $("#infoSheet");
     if (!kind) { box.hidden = true; box.innerHTML = ""; return; }
@@ -2422,9 +2431,10 @@ window.BizguildMaps.kakao = {
     if (kind === "intro") {
       const n = introStep + 1, last = n === INTRO_ART.length;
       body = `<div class="in-art"><svg viewBox="0 0 150 110">${INTRO_ART[introStep]}</svg></div>
-        <h2>${t("in.t" + n)}</h2><p>${t("in.d" + n)}</p>
+        <h2>${t(n === 4 ? "ev.h" : "in.t" + n)}</h2><p>${t(n === 4 ? "ev.d" : "in.d" + n)}</p>
         <div class="in-dots">${INTRO_ART.map((_, i) => `<i class="${i === introStep ? "is-on" : ""}"></i>`).join("")}</div>
         <button type="button" class="btn btn--primary btn--block" data-info="${last ? "end" : "next"}">${t(last ? "in.start" : "in.next")}</button>
+        ${last && CFG.EVENT ? `<button type="button" class="bud-link" data-info="event">${t("ev.now")}</button>` : ""}
         ${!last ? `<button type="button" class="bud-link" data-info="end">${t("in.skip")}</button>` : isInstalled() ? "" : `<button type="button" class="bud-link" data-info="install">${t("hs.open")}</button>`}`;
     } else if (kind === "install") {
       body = installHTML();
@@ -2438,6 +2448,7 @@ window.BizguildMaps.kakao = {
     box.hidden = false;
   }
   function bindInfo() {
+    if (CFG.EVENT) bindEvent();
     document.addEventListener("click", e => {
       const b = e.target.closest("[data-hs]"); if (!b) return;
       if (b.dataset.hs !== "go") { hsTab = b.dataset.hs; showInfo("install"); return; }
@@ -2448,12 +2459,43 @@ window.BizguildMaps.kakao = {
       const b = e.target.closest("[data-info]"); if (!b) return;
       const k = b.dataset.info;
       if (k === "about") showInfo("about");
+      else if (k === "event") { store.set(KEY_INTRO, 1); showInfo(""); goTab("home"); $("#hmEvent").scrollIntoView({ block: "center" }); }
       else if (k === "install") { store.set(KEY_INTRO, 1); showInfo("install"); }
       else if (k === "again") { introStep = 0; showInfo("intro"); }
       else if (k === "next") { introStep++; showInfo("intro"); }
       else { if (k === "end") store.set(KEY_INTRO, 1); showInfo(""); }
     });
     if (!store.get(KEY_INTRO, 0)) showInfo("intro");
+  }
+
+  /* ---------------- 간식 이벤트 ----------------
+     제보와 같은 구글 시트로 들어감 (가게 이름 칸에 '학번 이름', 카테고리 칸이 '이벤트 참여')
+     기기에는 참여했다는 표시만 남기고 학번과 이름은 저장하지 않음 */
+  const KEY_EVENT = "bizguild.event1";
+  function eventHTML() {
+    if (store.get(KEY_EVENT, 0)) return `<b class="ev-ok">${t("ev.ok")}</b><p class="hm-save">${t("ev.okd")}</p>`;
+    return `<p class="hm-save">${t("ev.d")}</p>
+      <form class="bud-form ev-form" id="evForm" novalidate>
+        <input name="no" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="${t("ev.id")}" aria-label="${t("ev.id")}">
+        <input name="nm" maxlength="12" autocomplete="off" placeholder="${t("ev.nm")}" aria-label="${t("ev.nm")}">
+        <button>${t("ev.go")}</button></form>
+      <p class="ev-pv">${t("ev.pv")}</p>`;
+  }
+  function bindEvent() {
+    document.addEventListener("submit", async e => {
+      if (e.target.id !== "evForm") return;
+      e.preventDefault();
+      const f = e.target.elements, no = f.no.value.trim(), nm = f.nm.value.trim(), btn = e.target.querySelector("button");
+      if (!/^[1-3]\d{4}$/.test(no)) { toast(t("ev.bad1")); f.no.focus(); return; }
+      if (nm.length < 2) { toast(t("ev.bad2")); f.nm.focus(); return; }
+      if (btn.disabled) return;
+      btn.disabled = true;
+      try {
+        await fetch(CFG.REPORT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name: `${no} ${nm}`, category: "이벤트 참여", lang: state.lang }) });
+        store.set(KEY_EVENT, 1); $("#hmEvent").innerHTML = eventHTML(); toast(t("ev.ok"));
+      } catch (err) { btn.disabled = false; toast(t("ev.fail")); }
+    });
   }
 
   /* ---------------- 이번 주 밥값 ----------------
@@ -2579,6 +2621,7 @@ window.BizguildMaps.kakao = {
       </div>
       <h2 class="hm-sec">${t("bud.h")}</h2>
       <div class="hm-card" id="hmBud">${budgetHTML()}</div>
+      ${CFG.EVENT ? `<h2 class="hm-sec">${t("ev.h")}</h2><div class="hm-card" id="hmEvent">${eventHTML()}</div>` : ""}
       <h2 class="hm-sec">${t("home.cmp")}</h2>
       <div id="hmCmp">${compareHTML()}</div>
       <h2 class="hm-sec">${t("home.price")}</h2>
