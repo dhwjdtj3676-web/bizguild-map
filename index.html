@@ -278,11 +278,13 @@ svg { display: block; }
 }
 .store:active { background: #F7F8FA; }
 .store-ico {
-  flex: none; width: 44px; height: 44px; border-radius: 12px;
+  position: relative; overflow: hidden;
+  flex: none; width: 60px; height: 60px; border-radius: 14px;
   background: color-mix(in srgb, var(--mc) 12%, #fff);
   display: grid; place-items: center;
 }
 .store-ico svg { width: 22px; height: 22px; fill: none; stroke: var(--mc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.store-ico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .store-main { flex: 1; min-width: 0; }
 .store-name { display: flex; align-items: center; gap: 6px; font-size: 15.5px; font-weight: 700; }
 .store-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -415,6 +417,20 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
 .bud-link { display: block; width: 100%; height: 40px; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--primary); }
 .bud-tip { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
 .menu-list .mlog { flex: none; width: 34px; height: 34px; margin: -7px -4px -7px 6px; border-radius: 50%; background: var(--primary-weak); color: var(--primary); font-size: 20px; font-weight: 700; line-height: 1; }
+.fix-open { height: 40px; margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--primary); }
+.fix-form[hidden] { display: none; }
+.fix-form { flex-wrap: wrap; }
+.fix-form select { flex: 1 1 100%; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 16px; }
+.modal-panel.info-panel { max-height: 86%; overflow-y: auto; padding-left: 20px; padding-right: 20px; }
+.modal-panel.info-panel h2 { margin: 14px 0 6px; font-size: 21px; letter-spacing: -0.03em; }
+.info-panel h3 { margin: 18px 0 4px; font-size: 15px; font-weight: 800; }
+.info-panel p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.info-panel .btn { margin-top: 20px; }
+.in-art { display: grid; place-items: center; height: 150px; margin-top: 10px; border-radius: 16px; background: var(--primary-weak); }
+.in-art svg { width: 150px; height: 110px; }
+.in-dots { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+.in-dots i { width: 7px; height: 7px; border-radius: 50%; background: #C9CDD4; }
+.in-dots i.is-on { width: 20px; border-radius: 4px; background: var(--primary); }
 .hm-src { margin: 10px 2px 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
 #view-home .btn { margin-top: 20px; }
 /* AI 추천 */
@@ -593,7 +609,7 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
   filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
 .me-dot.has-heading .me-cone { display: block; }
 .me-dot.has-heading::before { animation: none; opacity: 0; }
-.me-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--primary) url("images/me.jpg") center / cover no-repeat; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--primary), 0 2px 6px rgba(0,0,0,.35); }
+.me-dot::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--primary); border: 4px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.35); }
 @keyframes mePulse { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
 
 </style>
@@ -800,6 +816,8 @@ mark { background: #FFF1A8; color: inherit; border-radius: 2px; padding: 0 1px; 
     </nav>
 
     <!-- 언어 선택 시트 -->
+    <div class="modal" id="infoSheet" hidden></div>
+
     <div class="modal" id="langSheet" hidden>
       <div class="modal-backdrop" data-lang-close></div>
       <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="langTitle">
@@ -885,7 +903,7 @@ window.BIZGUILD_I18N = {
       "detail.back": "목록으로", "detail.saved": "저장됨", "detail.fav": "즐겨찾기", "detail.copy": "주소 복사",
       "detail.repMenu": "대표 메뉴 {p}", "detail.menuCount": "메뉴 {n}개", "detail.closed": "휴무: {d}",
       "detail.menu": "메뉴", "detail.priceNote": "가격은 변동될 수 있어요", "detail.repBadge": "대표", "detail.side": "추가", "detail.noMenu": "메뉴·가격은 매장에서 확인해 주세요",
-      "detail.dataNote": "시범 버전의 가상 데이터입니다. 정보가 다르면 ‘제보’ 탭으로 알려주세요.",
+      "fix.d0": "2026년 12월에", "fix.d1": "2024년 메뉴판을 보고", "fix.open": "가격이 달라요", "fix.menu": "어떤 메뉴예요?", "fix.price": "지금 가격", "fix.send": "알려 주기", "fix.need": "지금 가격을 숫자로 적어 주세요", "fix.done": "고마워요! 확인하고 고칠게요", "in.t1": "예산부터 골라요", "in.d1": "5천 원, 1만 원, 1만 5천 원 중에 고르면 그 돈으로 먹을 수 있는 식당만 보여 줘요.", "in.t2": "지도에서 가게를 눌러요", "in.d2": "메뉴와 가격, 영업시간, 사진을 볼 수 있어요. 두 손가락으로 돌리면 지도도 돌아가요.", "in.t3": "먹은 건 + 로 적어요", "in.d3": "메뉴 옆 + 를 누르면 이번 주 밥값에 적히고, 얼마 남았는지 바로 알려 줘요.", "in.next": "다음", "in.start": "시작하기", "in.skip": "건너뛰기", "ab.h": "이 앱 소개", "ab.t1": "왜 만들었나요?", "ab.d1": "용돈은 정해져 있는데 어디서 얼마에 먹을 수 있는지 알기 어려웠어요. 그래서 성덕고 학생이 예산에 맞는 가게를 쉽게 고를 수 있게 만들었어요.", "ab.t2": "어떻게 조사했나요?", "ab.d2": "성덕고, 명일역, 굽은다리역, 고덕역 주변 식당 {n}곳의 메뉴 {m}개와 가격, 영업시간을 모았어요. 가격이 바뀌면 학생들의 제보를 받아 고쳐요.", "ab.t3": "어떤 경영학이 들어 있나요?", "ab.d3": "같은 메뉴의 가격을 비교해 가게마다 다른 가격 전략을 보고, 예산을 나눠 쓰며 합리적인 소비를 연습해요. 제보는 고객의 의견을 듣고 서비스를 고치는 과정이에요.", "ab.t4": "만든 사람", "ab.d4": "성덕고등학교 2학년 경영학길드", "ab.again": "사용법 다시 보기", "ab.close": "닫기", "detail.dataNote": "가격·메뉴는 {d} 경영학길드가 조사했어요. 실제와 다를 수 있어요.",
       "fav.title": "즐겨찾기", "fav.sub": "저장한 가게 {n}곳",
       "fav.emptyTitle": "아직 즐겨찾기한 가게가 없어요", "fav.emptyDesc": "가게 정보에서 ☆를 눌러 저장하세요.", "fav.find": "지도에서 찾기",
       "report.title": "새 가게 제보", "report.sub": "지도에 없는 가게를 알려주세요. 확인 후 반영돼요.",
@@ -922,7 +940,7 @@ window.BIZGUILD_I18N = {
       "detail.back": "Back to list", "detail.saved": "Saved", "detail.fav": "Favorite", "detail.copy": "Copy address",
       "detail.repMenu": "Main dish {p}", "detail.menuCount": "{n} items", "detail.closed": "Closed: {d}",
       "detail.menu": "Menu", "detail.priceNote": "Prices may change", "detail.repBadge": "Main", "detail.side": "Add-on", "detail.noMenu": "Check menu and prices at the store",
-      "detail.dataNote": "Sample data for the pilot version. If anything is wrong, let us know in the Report tab.",
+      "fix.d0": "Dec 2026", "fix.d1": "2024 menu board", "fix.open": "Price is different", "fix.menu": "Which item?", "fix.price": "Current price", "fix.send": "Send", "fix.need": "Enter the current price in numbers", "fix.done": "Thanks! We'll check and fix it", "in.t1": "Pick your budget", "in.d1": "Choose ₩5,000, ₩10,000 or ₩15,000 to see only places you can afford.", "in.t2": "Tap a place on the map", "in.d2": "See its menu, prices, hours and photo. Twist with two fingers to rotate the map.", "in.t3": "Log meals with +", "in.d3": "Tap + next to a menu item to add it to this week's budget and see what's left.", "in.next": "Next", "in.start": "Start", "in.skip": "Skip", "ab.h": "About this app", "ab.t1": "Why we made it", "ab.d1": "Pocket money is limited, and it was hard to know where we could eat for how much. This helps Seongdeok students choose within budget.", "ab.t2": "How we surveyed", "ab.d2": "We collected {m} menu prices and hours from {n} restaurants around school and Myeongil, Gubeundari and Godeok stations. Student reports keep prices current.", "ab.t3": "The business side", "ab.d3": "Comparing one dish across places shows different pricing strategies. The weekly budget is practice in smart spending, and reports are customer feedback.", "ab.t4": "Made by", "ab.d4": "Seongdeok High School Business Guild, 2nd year", "ab.again": "Show the guide again", "ab.close": "Close", "detail.dataNote": "Prices surveyed by the Business Guild ({d}). They may have changed.",
       "fav.title": "Favorites", "fav.sub": "{n} saved",
       "fav.emptyTitle": "No favorites yet", "fav.emptyDesc": "Tap ☆ on a place to save it.", "fav.find": "Find on map",
       "report.title": "Report a new place", "report.sub": "Tell us about a place missing from the map. We'll add it after review.",
@@ -959,7 +977,7 @@ window.BIZGUILD_I18N = {
       "detail.back": "返回列表", "detail.saved": "已收藏", "detail.fav": "收藏", "detail.copy": "复制地址",
       "detail.repMenu": "代表菜品 {p}", "detail.menuCount": "共 {n} 项", "detail.closed": "休息日：{d}",
       "detail.menu": "菜单", "detail.priceNote": "价格可能变动", "detail.repBadge": "代表", "detail.side": "加点", "detail.noMenu": "菜单和价格请在店内确认",
-      "detail.dataNote": "试用版示例数据。如信息有误，请通过“报告”页告诉我们。",
+      "fix.d0": "2026年12月", "fix.d1": "2024年菜单", "fix.open": "价格不对", "fix.menu": "哪个菜？", "fix.price": "现在的价格", "fix.send": "发送", "fix.need": "请用数字填写现在的价格", "fix.done": "谢谢！确认后会修改", "in.t1": "先选预算", "in.d1": "选择预算后，只显示吃得起的餐厅。", "in.t2": "点击地图上的店", "in.d2": "可查看菜单、价格、营业时间和照片。双指可旋转地图。", "in.t3": "用 + 记录", "in.d3": "点菜单旁的 + 记入本周餐费，马上知道还剩多少。", "in.next": "下一步", "in.start": "开始", "in.skip": "跳过", "ab.h": "关于本应用", "ab.t1": "为什么制作？", "ab.d1": "零花钱有限，却很难知道哪里多少钱能吃饭，所以我们做了这个应用。", "ab.t2": "如何调查？", "ab.d2": "收集了学校和附近车站周边{n}家餐厅的{m}个菜单价格和营业时间，并根据学生报告更新。", "ab.t3": "有哪些经营学？", "ab.d3": "比较同样菜品的定价策略，用预算练习合理消费，通过报告听取顾客意见。", "ab.t4": "制作", "ab.d4": "圣德高中二年级经营学社团", "ab.again": "再看使用方法", "ab.close": "关闭", "detail.dataNote": "价格由经营学社团调查（{d}），可能有变动。",
       "fav.title": "收藏", "fav.sub": "已收藏 {n} 家",
       "fav.emptyTitle": "还没有收藏的店铺", "fav.emptyDesc": "在店铺详情中点击 ☆ 即可收藏。", "fav.find": "在地图上查找",
       "report.title": "报告新店铺", "report.sub": "告诉我们地图上没有的店铺，审核后会添加。",
@@ -996,7 +1014,7 @@ window.BIZGUILD_I18N = {
       "detail.back": "一覧に戻る", "detail.saved": "保存済み", "detail.fav": "お気に入り", "detail.copy": "住所をコピー",
       "detail.repMenu": "代表メニュー {p}", "detail.menuCount": "メニュー {n}件", "detail.closed": "定休日：{d}",
       "detail.menu": "メニュー", "detail.priceNote": "価格は変わる場合があります", "detail.repBadge": "代表", "detail.side": "追加", "detail.noMenu": "メニューと価格は店舗でご確認ください",
-      "detail.dataNote": "試作版のサンプルデータです。内容が違う場合は「投稿」タブからお知らせください。",
+      "fix.d0": "2026年12月", "fix.d1": "2024年のメニュー表", "fix.open": "価格が違います", "fix.menu": "どのメニュー？", "fix.price": "今の価格", "fix.send": "送る", "fix.need": "今の価格を数字で入力してください", "fix.done": "ありがとう！確認して直します", "in.t1": "まず予算を選ぶ", "in.d1": "予算を選ぶと、食べられるお店だけが表示されます。", "in.t2": "地図のお店を押す", "in.d2": "メニュー、価格、営業時間、写真が見られます。2本指で地図を回せます。", "in.t3": "+ で記録", "in.d3": "メニュー横の + で今週のごはん代に記録し、残りがすぐわかります。", "in.next": "次へ", "in.start": "はじめる", "in.skip": "スキップ", "ab.h": "このアプリについて", "ab.t1": "なぜ作ったの？", "ab.d1": "おこづかいは限られているのに、どこでいくらで食べられるか分かりにくかったので作りました。", "ab.t2": "どう調べたの？", "ab.d2": "学校と近くの駅周辺の食堂{n}店、メニュー{m}個の価格と営業時間を集めました。学生の投稿で更新します。", "ab.t3": "どんな経営学？", "ab.d3": "同じメニューの価格戦略を比べ、予算で合理的な消費を練習し、投稿で顧客の声を聞きます。", "ab.t4": "作った人", "ab.d4": "ソンドク高校2年 経営学ギルド", "ab.again": "使い方をもう一度見る", "ab.close": "閉じる", "detail.dataNote": "価格は経営学ギルドが調べました（{d}）。変わっている場合があります。",
       "fav.title": "お気に入り", "fav.sub": "保存したお店 {n}件",
       "fav.emptyTitle": "お気に入りはまだありません", "fav.emptyDesc": "お店の詳細で ☆ をタップして保存できます。", "fav.find": "地図で探す",
       "report.title": "新しいお店を投稿", "report.sub": "地図にないお店を教えてください。確認後に反映します。",
@@ -1951,7 +1969,7 @@ window.BizguildMaps.kakao = {
     const fav = state.favs.has(s.id);
     return `
       <li class="store" data-id="${s.id}" style="--mc:${catColor(s.category)}">
-        <div class="store-ico">${catIcon(s.category)}</div>
+        <div class="store-ico">${catIcon(s.category)}${s.image ? `<img src="${esc(s.image.replace("images/", "images/thumb/"))}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
         <div class="store-main">
           <div class="store-name"><span>${highlight(storeName(s), q)}</span>${s.tag ? `<i class="badge badge--tag">${esc(term(s.tag))}</i>` : ""}</div>
           <div class="store-meta">
@@ -2280,13 +2298,41 @@ window.BizguildMaps.kakao = {
             ${s.menu.map((m, i) => `<li class="${m.side ? "is-side" : state.maxPrice ? (okSet.has(i) ? "is-ok" : "is-over") : ""}"><span>${m.side ? `<i class="side">${t("detail.side")}</i>` : ""}${esc(menuName(s, i))}${i === repIdx ? `<i class="cheap">${t("detail.repBadge")}</i>` : ""}</span><span class="mp">${won(m.price)}</span><button type="button" class="mlog" data-bud-log="${i}" aria-label="${esc(menuName(s, i))} ${t("bud.log")}">+</button></li>`).join("")}
           </ul>
         </section>`}
-        <p class="data-note">${t("detail.dataNote")}</p>
+        ${s.menu.length ? `<p class="data-note">${t("detail.dataNote", { d: t(OLD_MENU.includes(s.id) ? "fix.d1" : "fix.d0") })}</p>
+        <button type="button" class="fix-open" id="fixOpen">${t("fix.open")}</button>
+        <form class="bud-form fix-form" id="fixForm" hidden>
+          <select name="m" aria-label="${t("fix.menu")}">${s.menu.map((m, i) => `<option value="${i}">${esc(menuName(s, i))} (${won(m.price)})</option>`).join("")}</select>
+          <input name="p" inputmode="numeric" maxlength="7" placeholder="${t("fix.price")}" aria-label="${t("fix.price")}"><button>${t("fix.send")}</button>
+        </form>` : ""}
       </div>`;
     box.hidden = false;
     $("#detailBack").addEventListener("click", closeDetail);
+    if (s.menu.length) bindPriceFix(s);
     $("#copyAddr").addEventListener("click", () => {
       try { navigator.clipboard.writeText(s.address).then(() => toast(t("toast.copied")), () => toast(s.address)); }
       catch (e) { toast(s.address); }
+    });
+  }
+
+  /* 가격이 예전 메뉴판 기준인 가게 */
+  const OLD_MENU = ["R037"];
+  /* "가격이 달라요": 제보와 같은 구글 시트로 들어감 (카테고리 칸이 '가격수정') */
+  let fixSent = 0;
+  function bindPriceFix(s) {
+    const form = $("#fixForm");
+    $("#fixOpen").addEventListener("click", () => { form.hidden = !form.hidden; if (!form.hidden) { form.scrollIntoView({ block: "center", behavior: "smooth" }); } });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const m = s.menu[Number(form.elements.m.value)], price = readWon(form.elements.p.value), btn = form.querySelector("button");
+      if (!price) { toast(t("fix.need")); form.elements.p.focus(); return; }
+      if (Date.now() - fixSent < 5000) { toast(t("err.tooFast")); return; }
+      btn.disabled = true;
+      try {
+        await fetch(CFG.REPORT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name: s.name, category: "가격수정", area: s.area, address: s.address, menu: m.name, price, note: `${m.name}: 앱에는 ${m.price}원, 실제 ${price}원 (${s.id})`, lang: state.lang }) });
+        fixSent = Date.now(); form.reset(); form.hidden = true; toast(t("fix.done"));
+      } catch (err) { toast(t("toast.sendFail")); }
+      finally { btn.disabled = false; }
     });
   }
 
@@ -2305,6 +2351,46 @@ window.BizguildMaps.kakao = {
     state.selectedId = null;
     $("#detail").hidden = true;
     renderMarkers(visibleStores());
+  }
+
+  /* ---------------- 처음 안내 · 앱 소개 ---------------- */
+  const KEY_INTRO = "bizguild.intro";
+  let introStep = 0;
+  const INTRO_ART = [
+    '<rect x="2" y="26" width="42" height="58" rx="9" fill="#fff"/><rect x="54" y="16" width="42" height="78" rx="9" fill="#2457F5"/><rect x="106" y="26" width="42" height="58" rx="9" fill="#fff"/><g font-size="13" font-weight="800" text-anchor="middle"><text x="23" y="60" fill="#474D57">5천</text><text x="75" y="60" fill="#fff">1만</text><text x="127" y="60" fill="#474D57">1.5만</text></g>',
+    '<rect x="5" y="8" width="140" height="94" rx="12" fill="#fff"/><path d="M5 66h140M58 8v94M104 8v94" stroke="#DDE3EE" stroke-width="7"/><path d="M75 24c-14 0-25 10-25 25 0 17 25 36 25 36s25-19 25-36c0-15-11-25-25-25Z" fill="#F2683C"/><circle cx="75" cy="48" r="9" fill="#fff"/>',
+    '<rect x="5" y="14" width="140" height="38" rx="10" fill="#fff"/><rect x="18" y="29" width="58" height="8" rx="4" fill="#C9CDD4"/><circle cx="124" cy="33" r="13" fill="#2457F5"/><path d="M124 27v12M118 33h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="5" y="72" width="140" height="14" rx="7" fill="#fff"/><rect x="5" y="72" width="62" height="14" rx="7" fill="#2457F5"/>'
+  ];
+  function showInfo(kind) {
+    const box = $("#infoSheet");
+    if (!kind) { box.hidden = true; box.innerHTML = ""; return; }
+    let body;
+    if (kind === "intro") {
+      const n = introStep + 1, last = n === INTRO_ART.length;
+      body = `<div class="in-art"><svg viewBox="0 0 150 110">${INTRO_ART[introStep]}</svg></div>
+        <h2>${t("in.t" + n)}</h2><p>${t("in.d" + n)}</p>
+        <div class="in-dots">${INTRO_ART.map((_, i) => `<i class="${i === introStep ? "is-on" : ""}"></i>`).join("")}</div>
+        <button type="button" class="btn btn--primary btn--block" data-info="${last ? "end" : "next"}">${t(last ? "in.start" : "in.next")}</button>
+        ${last ? "" : `<button type="button" class="bud-link" data-info="end">${t("in.skip")}</button>`}`;
+    } else {
+      const food = state.stores.filter(s => s.category === "식당"), m = food.reduce((a, s) => a + s.menu.length, 0);
+      body = `<h2>${t("ab.h")}</h2>${[1, 2, 3, 4].map(i => `<h3>${t("ab.t" + i)}</h3><p>${t("ab.d" + i, { n: food.length, m })}</p>`).join("")}
+        <button type="button" class="btn btn--primary btn--block" data-info="close">${t("ab.close")}</button>
+        <button type="button" class="bud-link" data-info="again">${t("ab.again")}</button>`;
+    }
+    box.innerHTML = `<div class="modal-backdrop" data-info="${kind === "intro" ? "end" : "close"}"></div><div class="modal-panel info-panel" role="dialog" aria-modal="true">${body}</div>`;
+    box.hidden = false;
+  }
+  function bindInfo() {
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-info]"); if (!b) return;
+      const k = b.dataset.info;
+      if (k === "about") showInfo("about");
+      else if (k === "again") { introStep = 0; showInfo("intro"); }
+      else if (k === "next") { introStep++; showInfo("intro"); }
+      else { if (k === "end") store.set(KEY_INTRO, 1); showInfo(""); }
+    });
+    if (!store.get(KEY_INTRO, 0)) showInfo("intro");
   }
 
   /* ---------------- 이번 주 밥값 ----------------
@@ -2435,7 +2521,8 @@ window.BizguildMaps.kakao = {
       <h2 class="hm-sec">${t("home.price")}</h2>
       <div class="hm-card hm-kpi">${kpi(won(Math.round(median(all) / 100) * 100), "home.p1")}${kpi(Math.round(all.filter(p => p <= 10000).length / all.length * 100) + "%", "home.p2")}${kpi(t("home.places", { n: open }), "home.p3")}</div>
       <p class="hm-src">${t("home.psrc", { n: priced.length, m: all.length })}</p>
-      <button type="button" class="btn btn--primary btn--block" data-go="map">${t("home.go")}</button>`;
+      <button type="button" class="btn btn--primary btn--block" data-go="map">${t("home.go")}</button>
+      <button type="button" class="bud-link" data-info="about">${t("ab.h")}</button>`;
   }
 
   /* ---------------- AI 메뉴 추천 ----------------
@@ -2719,6 +2806,7 @@ window.BizguildMaps.kakao = {
     bindUI();
     bindAI();
     bindBudget();
+    bindInfo();
     bindReport();
     setSheet("peek");
 
