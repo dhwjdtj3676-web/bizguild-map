@@ -2403,14 +2403,14 @@ window.BizguildMaps.kakao = {
   const IN_APP = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\//i.test(UA);
   const isInstalled = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   let hsTab = IS_IOS ? "ios" : /Android/.test(UA) ? "and" : "ios", installEvt = null;
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
-  addEventListener("appinstalled", () => { installEvt = null; showInfo(""); });
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (infoKind === "install" || (infoKind === "intro" && introPages()[introStep] === "install")) showInfo(infoKind); });
+  addEventListener("appinstalled", () => { installEvt = null; if (infoKind === "install") showInfo(""); });
   const HS_ICON = {
     s: '<path d="M12 15V3.500M8 7l4-4 4 4M8 10.500H6v10h12v-10h-2"/>',
     m: '<rect x="3" y="3" width="18" height="18" rx="5.500"/><path d="M12 7.500v8.500M8.500 12.700l3.500 3.500 3.500-3.500"/>',
     c: '<path d="M12 5.500v.01M12 12v.01M12 18.500v.01" stroke-width="3.400"/>'
   };
-  function installHTML() {
+  function installHTML(short) {   /* short: 첫 안내용. 지금 쓰는 브라우저 방법만 */
     const steps = k => `<ol class="hs-steps">${[1, 2, 3].map(i => `<li${k + i === "m3" ? ' class="hs-alt"' : ""}><span>${t("hs." + k + i, { i: `<svg class="hs-ic" viewBox="0 0 24 24" aria-hidden="true">${HS_ICON[k]}</svg>` })}</span></li>`).join("")}</ol>`;
     const and = [["samsung", "m"], ["chrome", "c"]];
     if (/Android/.test(UA) && !/SamsungBrowser/.test(UA)) and.reverse();   /* 지금 쓰는 브라우저를 위로 */
@@ -2419,23 +2419,25 @@ window.BizguildMaps.kakao = {
       <div class="hs-tabs">${["ios", "and"].map(k => `<button type="button" data-hs="${k}" aria-pressed="${hsTab === k}">${t("hs." + k)}</button>`).join("")}</div>
       ${hsTab === "ios" ? `<h3>${t("hs.safari")}</h3>${steps("s")}`
         : `${installEvt ? `<button type="button" class="btn btn--primary btn--block hs-one" data-hs="go">${t("hs.one")}</button><p class="hs-or">${t("hs.or")}</p>` : ""}
-           ${and.map(([n, k]) => `<h3>${t("hs." + n)}</h3>${steps(k)}`).join("")}`}
-      <p class="hs-ver">${IN_APP ? "" : t("hs.app") + "<br>"}${t("hs.ver")}</p>
-      <button type="button" class="btn ${installEvt && hsTab === "and" ? "" : "btn--primary"} btn--block" data-info="close">${t("ab.close")}</button>`;
+           ${(short && /Android/.test(UA) ? and.slice(0, 1) : and).map(([n, k]) => `<h3>${t("hs." + n)}</h3>${steps(k)}`).join("")}`}
+      ${short ? "" : `<p class="hs-ver">${IN_APP ? "" : t("hs.app") + "<br>"}${t("hs.ver")}</p>
+      <button type="button" class="btn ${installEvt && hsTab === "and" ? "" : "btn--primary"} btn--block" data-info="close">${t("ab.close")}</button>`}`;
   }
-  if (!CFG.EVENT) INTRO_ART.pop();   /* 마지막 장이 이벤트 안내 */
+  /* 첫 안내 순서: 사용법 3장 → 홈 화면 추가(이미 추가한 사람은 빠짐) → 이벤트 */
+  const introPages = () => [0, 1, 2, ...(isInstalled() ? [] : ["install"]), ...(CFG.EVENT ? [3] : [])];
+  let infoKind = "";
   function showInfo(kind) {
-    const box = $("#infoSheet");
+    const box = $("#infoSheet"); infoKind = kind;
     if (!kind) { box.hidden = true; box.innerHTML = ""; return; }
     let body;
     if (kind === "intro") {
-      const n = introStep + 1, last = n === INTRO_ART.length;
-      body = `<div class="in-art"><svg viewBox="0 0 150 110">${INTRO_ART[introStep]}</svg></div>
-        <h2>${t(n === 4 ? "ev.h" : "in.t" + n)}</h2><p>${t(n === 4 ? "ev.d" : "in.d" + n)}</p>
-        <div class="in-dots">${INTRO_ART.map((_, i) => `<i class="${i === introStep ? "is-on" : ""}"></i>`).join("")}</div>
+      const pages = introPages(), pg = pages[introStep], last = introStep >= pages.length - 1;
+      const [h, d] = pg === 3 ? ["ev.h", "ev.d"] : ["in.t" + (pg + 1), "in.d" + (pg + 1)];
+      body = `${pg === "install" ? installHTML(true) : `<div class="in-art"><svg viewBox="0 0 150 110">${INTRO_ART[pg]}</svg></div>
+        <h2>${t(h)}</h2><p>${t(d)}</p>`}
+        <div class="in-dots">${pages.map((_, i) => `<i class="${i === introStep ? "is-on" : ""}"></i>`).join("")}</div>
         <button type="button" class="btn btn--primary btn--block" data-info="${last ? "end" : "next"}">${t(last ? "in.start" : "in.next")}</button>
-        ${last && CFG.EVENT ? `<button type="button" class="bud-link" data-info="event">${t("ev.now")}</button>` : ""}
-        ${!last ? `<button type="button" class="bud-link" data-info="end">${t("in.skip")}</button>` : isInstalled() ? "" : `<button type="button" class="bud-link" data-info="install">${t("hs.open")}</button>`}`;
+        ${pg === 3 ? `<button type="button" class="bud-link" data-info="event">${t("ev.now")}</button>` : last ? "" : `<button type="button" class="bud-link" data-info="end">${t("in.skip")}</button>`}`;
     } else if (kind === "install") {
       body = installHTML();
     } else {
@@ -2451,9 +2453,9 @@ window.BizguildMaps.kakao = {
     if (CFG.EVENT) bindEvent();
     document.addEventListener("click", e => {
       const b = e.target.closest("[data-hs]"); if (!b) return;
-      if (b.dataset.hs !== "go") { hsTab = b.dataset.hs; showInfo("install"); return; }
+      if (b.dataset.hs !== "go") { hsTab = b.dataset.hs; showInfo(infoKind); return; }
       const ev = installEvt; installEvt = null;
-      if (ev) { ev.prompt(); ev.userChoice.finally(() => { if (!$("#infoSheet").hidden) showInfo("install"); }); }
+      if (ev) { ev.prompt(); ev.userChoice.finally(() => { if (!$("#infoSheet").hidden) showInfo(infoKind); }); }
     });
     document.addEventListener("click", e => {
       const b = e.target.closest("[data-info]"); if (!b) return;
