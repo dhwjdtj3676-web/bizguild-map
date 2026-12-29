@@ -2388,7 +2388,6 @@ window.BizguildMaps.kakao = {
   }
 
   /* ---------------- 처음 안내 · 앱 소개 ---------------- */
-  const KEY_INTRO = "bizguild.intro";
   let introStep = 0;
   const INTRO_ART = [
     '<rect x="2" y="26" width="42" height="58" rx="9" fill="#fff"/><rect x="54" y="16" width="42" height="78" rx="9" fill="#2457F5"/><rect x="106" y="26" width="42" height="58" rx="9" fill="#fff"/><g font-size="13" font-weight="800" text-anchor="middle"><text x="23" y="60" fill="#474D57">5천</text><text x="75" y="60" fill="#fff">1만</text><text x="127" y="60" fill="#474D57">1.5만</text></g>',
@@ -2461,13 +2460,15 @@ window.BizguildMaps.kakao = {
       const b = e.target.closest("[data-info]"); if (!b) return;
       const k = b.dataset.info;
       if (k === "about") showInfo("about");
-      else if (k === "event") { store.set(KEY_INTRO, 1); showInfo(""); goTab("home"); $("#hmEvent").scrollIntoView({ block: "center" }); }
-      else if (k === "install") { store.set(KEY_INTRO, 1); showInfo("install"); }
+      else if (k === "event") { showInfo(""); goTab("home"); $("#hmEvent").scrollIntoView({ block: "center" }); }
+      else if (k === "install") { showInfo("install"); }
       else if (k === "again") { introStep = 0; showInfo("intro"); }
       else if (k === "next") { introStep++; showInfo("intro"); }
-      else { if (k === "end") store.set(KEY_INTRO, 1); showInfo(""); }
+      else showInfo("");
     });
-    if (!store.get(KEY_INTRO, 0)) showInfo("intro");
+    /* 링크로 열면 매번 첫 안내를 보여 줌. 홈 화면 아이콘으로 열었거나 새로고침·뒤로 가기로 온 경우는 빼기 */
+    const nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+    if (!isInstalled() && nav !== "reload" && nav !== "back_forward") showInfo("intro");
   }
 
   /* ---------------- 간식 이벤트 ----------------
