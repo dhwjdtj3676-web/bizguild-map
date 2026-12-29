@@ -2324,7 +2324,7 @@ window.BizguildMaps.kakao = {
           </div>
         </div>
         <ul class="info">
-          ${!prices.length ? "" : `<li><span class="k">${I.won}</span><span class="v"><b>${t("detail.repMenu", { p: won(s.price) })}</b><small>${t("detail.menuCount", { n: s.menu.filter(m => !m.side).length })} · ${won(Math.min(...prices))} ~ ${won(Math.max(...prices))}</small></span></li>`}
+          ${!s.price ? "" : `<li><span class="k">${I.won}</span><span class="v"><b>${t("detail.repMenu", { p: won(s.price) })}</b><small>${t("detail.menuCount", { n: s.menu.filter(m => !m.side).length })} · ${won(Math.min(...prices))} ~ ${won(Math.max(...prices))}</small></span></li>`}
           <li><span class="k">${I.pin}</span><span class="v">${esc(s.address)}</span></li>
           <li><span class="k">${I.clock}</span><span class="v">${esc(hoursText(s))}<small>${[s.brk && t("detail.break", { t: esc(s.brk) }), s.closed && t("detail.closed", { d: esc(term(s.closed)) }), s.note && esc(s.note)].filter(Boolean).join(" · ")}</small></span></li>
         </ul>
